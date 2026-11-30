@@ -242,3 +242,22 @@ def test_mixed_alphabets_without_a_known_brand_are_flagged():
 )
 def test_ordinary_international_links_are_not_flagged(url):
     assert analyze(url).findings == []
+
+
+@pytest.mark.parametrize(
+    "host",
+    ["groups.example.org", "startups.example.com", "pickups.example.net",
+     "pineapple.example.com", "snapple.example.com"],
+)
+def test_short_brand_name_inside_an_ordinary_word_is_not_flagged(host):
+    assert not any(i.startswith("lookalike-") for i in ids(analyze(f"see https://{host}/x")))
+
+
+@pytest.mark.parametrize(
+    "host, brand",
+    [("ups.example.top", "ups"), ("ups-parcel.example.com", "ups"), ("upsdelivery.example.com", "ups"),
+     ("myups.example.com", "ups"), ("dhlparcel.example.com", "dhl"), ("appleid.example.com", "apple"),
+     ("ups2024.example.com", "ups"), ("securepaypal.example.com", "paypal")],
+)
+def test_brand_name_used_as_bait_is_still_flagged(host, brand):
+    assert f"lookalike-{brand}" in ids(analyze(f"see https://{host}/x"))

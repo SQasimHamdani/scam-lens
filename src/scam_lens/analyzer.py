@@ -65,6 +65,23 @@ class Report:
         }
 
 
+# Short names turn up inside ordinary words ("ups" in "groups"), so inside a longer word they only
+# count when joined to wording that bait links typically use.
+_SHORT_BRAND = 5
+_BAIT = (
+    "account|delivery|express|id|login|my|online|parcel|pay|post|secure|security|support|"
+    "track|tracking|update|verify"
+)
+
+
+def _uses_brand(host: str, brand: str) -> bool:
+    """True if a host name presents itself as ``brand``."""
+    if len(brand) > _SHORT_BRAND:
+        return brand in host
+    word = re.compile(f"(?:{_BAIT})*{re.escape(brand)}(?:{_BAIT})*")
+    return any(word.fullmatch(part) for part in re.split("[._0-9-]+", host))
+
+
 def _snippet(text: str, start: int, end: int, limit: int = 80) -> str:
     snippet = " ".join(text[start:end].split())
     return snippet if len(snippet) <= limit else snippet[: limit - 1] + "…"
@@ -129,7 +146,7 @@ def analyze(text: str, packs: Optional[Sequence[Pack]] = None) -> Report:
             if legit:
                 continue
             mentioned = re.search(rf"\b{re.escape(brand.name)}\b", lowered) is not None
-            in_host = brand.name in skeleton(host)
+            in_host = _uses_brand(skeleton(host), brand.name)
             if in_host:
                 if brand.name not in host:
                     # The brand finding already covers the mixed letters: one clue, one score.
