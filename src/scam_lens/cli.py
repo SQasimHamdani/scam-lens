@@ -75,7 +75,7 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument("text", nargs="?", help="the message text (or use --file, or pipe it in on stdin)")
     p.add_argument("-f", "--file", help="read the message from a UTF-8 or UTF-16 text file")
     p.add_argument("-p", "--pack", action="append", default=[], metavar="NAME",
-                   help="rule pack to use; repeat to combine (default: global)")
+                   help="rule pack to add to the global one; repeat to add several")
     p.add_argument("--pack-file", action="append", default=[], metavar="PATH",
                    help="load an extra rule pack from a JSON file")
     p.add_argument("--list-packs", action="store_true", help="list bundled rule packs and exit")
@@ -111,7 +111,8 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 64
 
     try:
-        packs = [load_pack(n) for n in (args.pack or ["global"])]
+        # The worldwide rules always apply; -p adds to them.
+        packs = [load_pack(n) for n in dict.fromkeys(["global", *args.pack])]
         packs += [load_pack_file(path) for path in args.pack_file]
     except (ValueError, OSError) as exc:
         print(f"error: {exc}", file=sys.stderr)

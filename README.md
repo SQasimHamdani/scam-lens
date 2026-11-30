@@ -74,7 +74,7 @@ scam-lens "message text"            # check a message
 scam-lens --file message.txt        # read from a file
 echo "message text" | scam-lens     # read from stdin
 scam-lens --json "message text"     # machine-readable output
-scam-lens -p global -p pk "..."     # combine rule packs (global + a regional pack)
+scam-lens -p pk           "..."     # add rule packs (global always applies)
 scam-lens --pack-file mypack.json "..."   # use your own rule pack
 scam-lens --list-packs
 ```

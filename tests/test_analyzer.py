@@ -278,3 +278,10 @@ def test_cli_reports_an_unreadable_file(tmp_path, capsys, content):
         path.write_bytes(content)
     assert main(["-f", str(path)]) == 64
     assert capsys.readouterr().err.startswith("error: ")
+
+
+@pytest.mark.parametrize("args", [["-p", "pk"], ["-p", "pk", "-p", "global"], ["-p", "global", "-p", "global"]])
+def test_cli_always_applies_the_global_pack_once(capsys, args):
+    assert main(["--json", *args, "Send me your OTP code now"]) == 2
+    packs = json.loads(capsys.readouterr().out)["packs"]
+    assert packs[0] == "global" and len(packs) == len(set(packs))
