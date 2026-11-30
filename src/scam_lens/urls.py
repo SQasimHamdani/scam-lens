@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import ipaddress
 import re
+import unicodedata
 from typing import Iterable, List, Optional
 from urllib.parse import urlsplit
 
@@ -61,6 +62,26 @@ def _is_ip(host: str) -> bool:
         return False
 
 
+# Cyrillic and Greek letters that look like a Latin letter. Not exhaustive.
+_LOOKALIKES = str.maketrans(
+    "\u0430\u0435\u043e\u0440\u0441\u0443\u0445\u0456\u0458\u0455\u04cf\u0501\u051b\u051d\u04bb"
+    "\u03bf\u03b1\u03bd\u03b9\u03c1",
+    "aeopcyxijsldqwh"
+    "oavip",
+)
+
+
+def skeleton(host: str) -> str:
+    """The host as it appears to a reader, with look-alike letters turned into Latin ones."""
+    return host.translate(_LOOKALIKES)
+
+
+def _mixes_alphabets(label: str) -> bool:
+    """True if one part of a host name combines Latin, Cyrillic or Greek letters."""
+    scripts = {unicodedata.name(c, "").split(" ")[0] for c in label if c.isalpha()}
+    return len(scripts & {"LATIN", "CYRILLIC", "GREEK"}) > 1
+
+
 def link_signals(url: str) -> List[tuple]:
     """Structural red flags for one link as ``(rule_id, title, weight, explanation)`` tuples."""
     signals = []
@@ -87,6 +108,11 @@ def link_signals(url: str) -> List[tuple]:
         signals.append((
             "link-punycode", "Link uses look-alike (punycode) characters", 2,
             "Domains starting with 'xn--' can display foreign letters that imitate a familiar brand.",
+        ))
+    if any(_mixes_alphabets(label) for label in host.split(".")):
+        signals.append((
+            "link-mixed-script", "Link mixes letters from different alphabets", 2,
+            "Letters from another alphabet can look identical to familiar ones and disguise a fake address.",
         ))
     if "@" in netloc:
         signals.append((

@@ -7,7 +7,7 @@ from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Sequence, Tuple
 
 from .rules import Pack, load_pack
-from .urls import belongs_to, find_urls, host_of, link_signals
+from .urls import belongs_to, find_urls, host_of, link_signals, skeleton
 
 NO_KNOWN_RED_FLAGS = "NO_KNOWN_RED_FLAGS"
 SUSPICIOUS = "SUSPICIOUS"
@@ -129,15 +129,20 @@ def analyze(text: str, packs: Optional[Sequence[Pack]] = None) -> Report:
             if legit:
                 continue
             mentioned = re.search(rf"\b{re.escape(brand.name)}\b", lowered) is not None
-            in_host = brand.name in host
+            in_host = brand.name in skeleton(host)
             if in_host:
+                if brand.name not in host:
+                    # The brand finding already covers the mixed letters: one clue, one score.
+                    mixed = findings.get("link-mixed-script")
+                    if mixed and mixed.evidence == url:
+                        del findings["link-mixed-script"]
                 findings.setdefault(
                     f"lookalike-{brand.name}",
                     Finding(
                         f"lookalike-{brand.name}",
                         f"Link imitates the {brand.name.title()} name",
                         3,
-                        f"The address contains '{brand.name}' but is not an official {brand.name.title()} domain "
+                        f"The address reads as '{brand.name}' but is not an official {brand.name.title()} domain "
                         f"({', '.join(brand.domains)}).",
                         url,
                     ),
