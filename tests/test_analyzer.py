@@ -208,7 +208,7 @@ def test_cli_survives_characters_the_output_cannot_encode(monkeypatch, encoding,
     code = main(extra + ["Urgent \U0001F6A8 click here https://pаypal.example.com/login"])
     stream.flush()
     output = raw.getvalue().decode(encoding)
-    assert code == 1  # suspicious, not a crash
+    assert code == 2  # a verdict, not a crash
     assert r"p\u0430ypal.example.com" in output  # printed as a visible escape
     if extra:
         assert json.loads(output)["links"] == ["https://pаypal.example.com/login"]
@@ -216,4 +216,29 @@ def test_cli_survives_characters_the_output_cannot_encode(monkeypatch, encoding,
 
 def test_cli_keeps_readable_characters_when_output_supports_them(capsys):
     main(["Urgent https://pаypal.example.com/login"])
-    assert "pаypal.example.com" in capsys.readouterr().out
+    assert "p\u0430ypal.example.com" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("url", ["https://p\u0430ypal.com/login", "https://p\u0430ypal.example.com/x"])
+def test_look_alike_letters_in_a_brand_link_are_flagged(url):
+    report = analyze(url)
+    assert ids(report) == {"lookalike-paypal"}  # one clue, reported once
+    assert report.verdict == LIKELY_SCAM
+
+
+def test_mixed_alphabets_without_a_known_brand_are_flagged():
+    report = analyze("https://myb\u0430nk.example.com/login")
+    assert ids(report) == {"link-mixed-script"}
+    assert report.verdict == SUSPICIOUS
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "https://\u043f\u0440\u0438\u043c\u0435\u0440.example.com/",  # all Cyrillic label
+        "https://m\u00fcnchen.example.com/",  # Latin with an accent
+        "https://example.com/p\u0430ge",  # non-Latin only in the path
+    ],
+)
+def test_ordinary_international_links_are_not_flagged(url):
+    assert analyze(url).findings == []
