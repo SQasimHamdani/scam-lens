@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import codecs
 import json
 import sys
 from typing import List, Optional
@@ -58,13 +59,21 @@ def _render(report: Report, as_json: bool) -> str:
     return format_report(report).encode(encoding, "backslashreplace").decode(encoding)
 
 
+def _read_message(path: str) -> str:
+    """Read a message file: UTF-8, or UTF-16 when it starts with a byte order mark."""
+    with open(path, "rb") as fh:
+        data = fh.read()
+    utf16 = data.startswith((codecs.BOM_UTF16_LE, codecs.BOM_UTF16_BE))
+    return data.decode("utf-16" if utf16 else "utf-8-sig")
+
+
 def _build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="scam-lens",
         description="Explain, offline, why a message might be a scam. Nothing is sent over the network.",
     )
     p.add_argument("text", nargs="?", help="the message text (or use --file, or pipe it in on stdin)")
-    p.add_argument("-f", "--file", help="read the message from a UTF-8 text file")
+    p.add_argument("-f", "--file", help="read the message from a UTF-8 or UTF-16 text file")
     p.add_argument("-p", "--pack", action="append", default=[], metavar="NAME",
                    help="rule pack to use; repeat to combine (default: global)")
     p.add_argument("--pack-file", action="append", default=[], metavar="PATH",
@@ -84,8 +93,14 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 0
 
     if args.file:
-        with open(args.file, encoding="utf-8") as fh:
-            text = fh.read()
+        try:
+            text = _read_message(args.file)
+        except UnicodeDecodeError:
+            print(f"error: {args.file} is not UTF-8 or UTF-16 text; save it as UTF-8 and try again", file=sys.stderr)
+            return 64
+        except OSError as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 64
     elif args.text is not None:
         text = args.text
     elif not sys.stdin.isatty():
