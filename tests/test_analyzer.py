@@ -261,3 +261,20 @@ def test_short_brand_name_inside_an_ordinary_word_is_not_flagged(host):
 )
 def test_brand_name_used_as_bait_is_still_flagged(host, brand):
     assert f"lookalike-{brand}" in ids(analyze(f"see https://{host}/x"))
+
+
+@pytest.mark.parametrize("encoding", ["utf-8", "utf-8-sig", "utf-16"])
+def test_cli_reads_common_text_file_encodings(tmp_path, capsys, encoding):
+    path = tmp_path / "message.txt"
+    path.write_text("Send me your OTP code now", encoding=encoding)
+    assert main(["--json", "-f", str(path)]) == 2
+    assert json.loads(capsys.readouterr().out)["findings"]
+
+
+@pytest.mark.parametrize("content", [b"Pay \x96 now", None], ids=["not-utf8", "missing"])
+def test_cli_reports_an_unreadable_file(tmp_path, capsys, content):
+    path = tmp_path / "message.txt"
+    if content is not None:
+        path.write_bytes(content)
+    assert main(["-f", str(path)]) == 64
+    assert capsys.readouterr().err.startswith("error: ")
