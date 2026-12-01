@@ -80,7 +80,40 @@
       "weight": 2,
       "explanation": "Fear of arrest or prosecution is used to force quick payment. Authorities do not demand payment by text message.",
       "patterns": [
-        "\\b(?:arrest warrant|will be arrested|legal action|lawsuit|prosecuted|police case)\\b"
+        "\\b(?:arrest warrant|will be arrested|legal action|lawsuit|prosecuted|police case)\\b",
+        "\\bwarrant\\b[^.!?\\n]{0,40}\\b(?:issued|in your name|against you)\\b",
+        "\\bavoid (?:arrest|prosecution|legal action)\\b"
+      ]
+    },
+    {
+      "id": "refund-claim",
+      "group": "prize",
+      "title": "Says money is waiting for you to claim",
+      "weight": 2,
+      "explanation": "Surprise tax refunds and unclaimed payments are a common bait to collect your card or bank details.",
+      "patterns": [
+        "\\b(?:tax|government|overpayment|unclaimed)\\b[^.!?\\n]{0,30}\\b(?:refund|rebate|payment)\\b(?:[^.!?\\n]|\\d\\.\\d){0,40}\\b(?:waiting|pending|available|eligible|claim)\\b"
+      ]
+    },
+    {
+      "id": "disconnect-threat",
+      "group": "account-threat",
+      "title": "Threatens to cut off a service unless you pay now",
+      "weight": 2,
+      "explanation": "Fake utility messages threaten disconnection tonight to rush a payment. Check your bill on the provider's own app or website.",
+      "patterns": [
+        "\\b(?:disconnected|cut off|terminated)\\b[^.!?\\n]{0,60}\\b(?:unless|until) (?:you )?(?:pay|settle)\\b",
+        "\\b(?:unpaid|overdue)\\b[^.!?\\n]{0,40}\\b(?:disconnect\\w*|cut off|terminat\\w*)\\b"
+      ]
+    },
+    {
+      "id": "id-request",
+      "title": "Asks you to confirm an identity number",
+      "weight": 2,
+      "skip_if_negated": true,
+      "explanation": "National ID, passport and social security numbers are what identity thieves need. Do not send them in reply to a message.",
+      "patterns": [
+        "\\b(?:send|share|provide|confirm|verify|reply with|submit)\\b[^.!?\\n]{0,30}\\b(?:cnic|national id(?: card)?|passport (?:number|copy)|social security number|ssn)\\b"
       ]
     },
     {
