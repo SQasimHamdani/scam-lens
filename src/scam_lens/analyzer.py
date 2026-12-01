@@ -145,7 +145,7 @@ def analyze(text: str, packs: Optional[Sequence[Pack]] = None) -> Report:
             legit = any(belongs_to(host, d) for d in brand.domains)
             if legit:
                 continue
-            mentioned = re.search(rf"\b{re.escape(brand.name)}\b", lowered) is not None
+            mentioned = re.search(rf"(?<![\w-]){re.escape(brand.name)}\b", lowered) is not None
             in_host = _uses_brand(skeleton(host), brand.name)
             if in_host:
                 if brand.name not in host:
