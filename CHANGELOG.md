@@ -5,16 +5,33 @@ All notable changes are documented here. The format follows
 [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+
+## [0.2.0] - 2026-12-03
+### Added
+- New wording rules: a warrant "issued in your name" or "avoid arrest", a refund or payment "waiting"
+  to be claimed, a service cut off unless you pay, and requests to send or confirm an ID, passport or
+  social security number (#17).
+- `--file` also reads UTF-16 files, which Windows PowerShell 5.1 writes when you redirect output (#11).
+- A set of made-up everyday messages and common scams that checks the verdicts end to end (#17).
+- Optional `group` field for rules in a pack, so overlapping rules score once (#3).
+
+### Changed
+- The `global` pack always applies; `-p` adds regional packs to it instead of replacing it (#13).
+  A regional pack can no longer be used on its own from the command line.
+- Short brand names (five letters or fewer) match a link only as a separate word or joined to
+  typical bait wording, so `groups` or `pineapple` are no longer read as UPS or Apple (#9). A short
+  name joined to other words, such as `upsfee`, is no longer reported as an imitation.
+
 ### Fixed
+- A brand name inside a hyphenated word such as `follow-ups` is no longer read as a mention (#15).
+- `--file` prints a one-line error and exits 64 for missing, unreadable or non-UTF-8 files, instead
+  of a traceback (#11).
 - Links that imitate a brand with Cyrillic or Greek look-alike letters are now flagged, as are
   host names that mix alphabets (#7).
 - No more crash on Windows when look-alike or non-Latin characters are printed to redirected or
   piped output (#5).
 - The same clue is no longer scored twice when packs overlap (#3). Some messages that were
   *likely a scam* only because of the double count are now *suspicious*.
-
-### Added
-- Optional `group` field for rules in a pack.
 
 ## [0.1.0] - 2026-11-24
 ### Added
