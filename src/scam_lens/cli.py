@@ -67,6 +67,19 @@ def _read_message(path: str) -> str:
     return data.decode("utf-16" if utf16 else "utf-8-sig")
 
 
+def _read_stdin() -> str:
+    """Piped text: UTF-8 or marked UTF-16 first, otherwise the system's own encoding."""
+    raw = getattr(sys.stdin, "buffer", None)
+    if raw is None:
+        return sys.stdin.read()
+    data = raw.read()
+    try:
+        utf16 = data.startswith((codecs.BOM_UTF16_LE, codecs.BOM_UTF16_BE))
+        return data.decode("utf-16" if utf16 else "utf-8-sig")
+    except UnicodeDecodeError:
+        return data.decode(sys.stdin.encoding or "utf-8", "replace")
+
+
 def _build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="scam-lens",
@@ -104,7 +117,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     elif args.text is not None:
         text = args.text
     elif not sys.stdin.isatty():
-        text = sys.stdin.read()
+        text = _read_stdin()
     else:
         _build_parser().print_usage(sys.stderr)
         print("error: provide message text, --file, or pipe text on stdin", file=sys.stderr)
