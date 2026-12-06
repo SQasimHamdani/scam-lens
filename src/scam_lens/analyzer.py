@@ -74,10 +74,15 @@ _BAIT = (
 )
 
 
+# Ordinary words that begin with a longer brand name. "amazonass..." is left out so that
+# "amazonassist" still counts.
+_ORDINARY = re.compile(r"amazon(?:ia|ite|as(?!s))")
+
+
 def _uses_brand(host: str, brand: str) -> bool:
     """True if a host name presents itself as ``brand``."""
     if len(brand) > _SHORT_BRAND:
-        return brand in host
+        return brand in _ORDINARY.sub(" ", host)
     word = re.compile(f"(?:{_BAIT})*{re.escape(brand)}(?:{_BAIT})*")
     return any(word.fullmatch(part) for part in re.split("[._0-9-]+", host))
 

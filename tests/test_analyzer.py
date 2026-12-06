@@ -285,3 +285,20 @@ def test_cli_always_applies_the_global_pack_once(capsys, args):
     assert main(["--json", *args, "Send me your OTP code now"]) == 2
     packs = json.loads(capsys.readouterr().out)["packs"]
     assert packs[0] == "global" and len(packs) == len(set(packs))
+
+
+@pytest.mark.parametrize(
+    "host",
+    ["amazonia-tours.example.org", "amazonian.example.com", "visit-amazonas.example.net", "amazonite.example.com"],
+)
+def test_ordinary_word_that_starts_like_a_brand_is_not_flagged(host):
+    assert not any(i.startswith("lookalike-") for i in ids(analyze(f"see https://{host}/x")))
+
+
+@pytest.mark.parametrize(
+    "host",
+    ["amazon-login.example.com", "amazonprime.example.com", "amazonassist.example.com",
+     "amazonia.amazon-pay.example.com"],
+)
+def test_amazon_bait_is_still_flagged(host):
+    assert "lookalike-amazon" in ids(analyze(f"see https://{host}/x"))
