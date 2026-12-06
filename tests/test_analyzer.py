@@ -302,3 +302,21 @@ def test_ordinary_word_that_starts_like_a_brand_is_not_flagged(host):
 )
 def test_amazon_bait_is_still_flagged(host):
     assert "lookalike-amazon" in ids(analyze(f"see https://{host}/x"))
+
+
+def _pipe(monkeypatch, data, encoding="cp1252"):
+    """Stand in for a piped stdin on a system whose code page is not UTF-8."""
+    monkeypatch.setattr("sys.stdin", io.TextIOWrapper(io.BytesIO(data), encoding=encoding))
+
+
+@pytest.mark.parametrize("encoding", ["utf-8", "utf-8-sig", "utf-16"])
+def test_cli_reads_piped_unicode_whatever_the_code_page(monkeypatch, capsys, encoding):
+    _pipe(monkeypatch, "Log in at https://pаypal.example.com/ now".encode(encoding))
+    assert main(["--json"]) == 2
+    assert "lookalike-paypal" in [f["id"] for f in json.loads(capsys.readouterr().out)["findings"]]
+
+
+def test_cli_still_reads_piped_code_page_text(monkeypatch, capsys):
+    _pipe(monkeypatch, "Café: send me your OTP code now".encode("cp1252"))
+    assert main(["--json"]) == 2
+    assert "Caf�" not in capsys.readouterr().out
