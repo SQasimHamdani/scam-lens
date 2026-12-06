@@ -6,6 +6,13 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-07
+### Fixed
+- Ordinary words that begin with a brand name, such as `amazonia`, `amazonas` and `amazonite`, are no
+  longer reported as imitating Amazon; real bait such as `amazon-login` or `amazonassist` still is (#23).
+- Text piped in on Windows is read as UTF-8 (or UTF-16 with a byte order mark) instead of the system
+  code page, so look-alike links piped in were being missed (#25).
+
 ## [0.2.0] - 2026-12-03
 ### Added
 - New wording rules: a warrant "issued in your name" or "avoid arrest", a refund or payment "waiting"
