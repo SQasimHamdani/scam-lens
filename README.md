@@ -71,6 +71,7 @@ Red flags found:
 
 ```bash
 scam-lens "message text"            # check a message
+scam-lens --email --file mail.eml   # check a saved email, headers included
 scam-lens --file message.txt        # read from a file
 echo "message text" | scam-lens     # read from stdin
 scam-lens --json "message text"     # machine-readable output
@@ -101,6 +102,9 @@ for finding in report.findings:
   Phrases such as *"Do not share your OTP"* are recognised as warnings, not requests.
 - **Links:** shorteners, raw IP addresses, look-alike (punycode) domains, the `user@host` trick,
   heavily abused domain endings, and links that imitate or contradict a brand named in the message.
+- **Email headers** (with `--email`): a Reply-To on a different domain, a sender name that shows
+  another address or claims a brand, and a sender domain that imitates one. HTML and encoded
+  bodies are decoded; attachments are not read.
 - **Rule packs:** `global` (worldwide) and `pk` (a starter pack for scam patterns commonly
   reported in Pakistan). More regional packs are welcome.
 
@@ -125,7 +129,7 @@ details removed). See [CONTRIBUTING.md](CONTRIBUTING.md) for how to add a rule p
 
 - [ ] More regional packs and languages (contributions welcome)
 - [ ] Better handling of overlapping rules so related flags do not double count
-- [ ] Email header checks (mismatched reply-to and sender)
+- [x] Email header checks (mismatched reply-to and sender)
 - [ ] Optional simple web page that runs fully in the browser
 - [ ] Publish to PyPI
 
@@ -134,6 +138,12 @@ details removed). See [CONTRIBUTING.md](CONTRIBUTING.md) for how to add a rule p
 scam-lens only recognises patterns it has been taught, and wording tricks or other languages can
 slip past it. It is a helper for your judgement, not a security guarantee. If you think you have
 been scammed, contact your bank and your local authorities right away.
+
+### About email checks
+
+Save the message as a file with its headers (in most mail programs: "Show original" or
+"Download message"). A sender address can be forged, and `--email` does not verify SPF, DKIM or
+DMARC, so a clean result says nothing about who really sent it.
 
 ## License
 
