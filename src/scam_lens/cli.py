@@ -10,6 +10,7 @@ from typing import List, Optional
 
 from . import __version__
 from .analyzer import LIKELY_SCAM, NO_KNOWN_RED_FLAGS, SUSPICIOUS, Report, analyze
+from .mail import analyze_email
 from .rules import list_packs, load_pack, load_pack_file
 
 _LABEL = {
@@ -67,6 +68,21 @@ def _read_message(path: str) -> str:
     return data.decode("utf-16" if utf16 else "utf-8-sig")
 
 
+def _read_email(args) -> bytes:
+    """The email as bytes, so each part can be decoded with its own character set."""
+    if args.file:
+        with open(args.file, "rb") as fh:
+            data = fh.read()
+    elif args.text is not None:
+        return args.text.encode("utf-8", "replace")
+    else:
+        raw = getattr(sys.stdin, "buffer", None)
+        data = raw.read() if raw else sys.stdin.read().encode("utf-8", "replace")
+    if data.startswith((codecs.BOM_UTF16_LE, codecs.BOM_UTF16_BE)):
+        data = data.decode("utf-16", "replace").encode("utf-8")
+    return data
+
+
 def _read_stdin() -> str:
     """Piped text: UTF-8 or marked UTF-16 first, otherwise the system's own encoding."""
     raw = getattr(sys.stdin, "buffer", None)
@@ -87,6 +103,8 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     p.add_argument("text", nargs="?", help="the message text (or use --file, or pipe it in on stdin)")
     p.add_argument("-f", "--file", help="read the message from a UTF-8 or UTF-16 text file")
+    p.add_argument("--email", action="store_true",
+                   help="the input is a raw email with headers (for example a saved .eml file)")
     p.add_argument("-p", "--pack", action="append", default=[], metavar="NAME",
                    help="rule pack to add to the global one; repeat to add several")
     p.add_argument("--pack-file", action="append", default=[], metavar="PATH",
@@ -105,22 +123,23 @@ def main(argv: Optional[List[str]] = None) -> int:
             print(f"{name}: {load_pack(name).description}")
         return 0
 
-    if args.file:
-        try:
-            text = _read_message(args.file)
-        except UnicodeDecodeError:
-            print(f"error: {args.file} is not UTF-8 or UTF-16 text; save it as UTF-8 and try again", file=sys.stderr)
-            return 64
-        except OSError as exc:
-            print(f"error: {exc}", file=sys.stderr)
-            return 64
-    elif args.text is not None:
-        text = args.text
-    elif not sys.stdin.isatty():
-        text = _read_stdin()
-    else:
+    if args.file is None and args.text is None and sys.stdin.isatty():
         _build_parser().print_usage(sys.stderr)
         print("error: provide message text, --file, or pipe text on stdin", file=sys.stderr)
+        return 64
+
+    try:
+        if args.email:
+            message = _read_email(args)
+        elif args.file:
+            message = _read_message(args.file)
+        else:
+            message = args.text if args.text is not None else _read_stdin()
+    except UnicodeDecodeError:
+        print(f"error: {args.file} is not UTF-8 or UTF-16 text; save it as UTF-8 and try again", file=sys.stderr)
+        return 64
+    except OSError as exc:
+        print(f"error: {exc}", file=sys.stderr)
         return 64
 
     try:
@@ -131,7 +150,11 @@ def main(argv: Optional[List[str]] = None) -> int:
         print(f"error: {exc}", file=sys.stderr)
         return 64
 
-    report = analyze(text, packs)
+    try:
+        report = (analyze_email if args.email else analyze)(message, packs)
+    except ValueError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 64
     print(_render(report, args.json))
     return _EXIT[report.verdict]
 
