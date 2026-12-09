@@ -161,7 +161,7 @@ def _body(message) -> str:
                 html.feed(content)
                 html.close()
                 content = "".join(html.text)
-            except AssertionError:  # html.parser on some broken markup: keep the source, minus tags
+            except (AssertionError, NotImplementedError):  # broken markup: keep the source, minus tags
                 content = re.sub(r"<[^<>]*>", " ", content)
             links += html.links
         texts.append(content)
