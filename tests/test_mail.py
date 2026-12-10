@@ -158,3 +158,33 @@ def test_a_huge_sender_header_is_handled_quickly():
     started = time.perf_counter()
     analyze_email(mail("x <a@" + "a-" * 20000 + "!>"))
     assert time.perf_counter() - started < 2
+
+
+def test_a_long_sender_name_does_not_hide_the_address():
+    report = analyze_email(mail('"service@paypal.com ' + "a" * 2100 + '" <x@mailer.example>'))
+    assert "sender-name-address" in ids(report)
+    assert all(len(f.evidence) <= 80 for f in report.findings)
+
+
+def test_every_reply_to_address_is_checked():
+    report = analyze_email(mail(extra="Reply-To: <b@gmail.com>, <alex@example.org>\n"))
+    assert weight(report, "reply-to-mismatch") == 2
+
+
+def test_control_codes_from_a_message_do_not_reach_the_terminal(tmp_path, capsys):
+    path = tmp_path / "m.eml"
+    path.write_bytes(b"From: =?utf-8?q?PayPal=1B=5B2J?= <x@mailer.example>\n\nact now\n")
+    main(["--email", "--file", str(path)])
+    out = capsys.readouterr().out
+    assert "PayPal" in out and "\x1b" not in out
+
+
+def test_a_long_run_of_text_is_analysed_quickly():
+    started = time.perf_counter()
+    analyze_email(mail(body="a-" * 20000))
+    assert time.perf_counter() - started < 3
+
+
+def test_bare_links_are_still_found_after_punctuation():
+    for text in ("go to evil.example.org/a", "see ...evil.example.org/a", "(evil.example.org/a)"):
+        assert analyze_email(mail(body=text)).links == ["evil.example.org/a"]

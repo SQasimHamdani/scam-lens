@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import codecs
 import json
+import re
 import sys
 from typing import List, Optional
 
@@ -18,6 +19,8 @@ _LABEL = {
     SUSPICIOUS: "SUSPICIOUS",
     LIKELY_SCAM: "LIKELY A SCAM",
 }
+# Terminal control codes and text-direction overrides that a message could use to disguise the report.
+_UNPRINTABLE = re.compile("[\x00-\x08\x0b-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069]")
 _EXIT = {NO_KNOWN_RED_FLAGS: 0, SUSPICIOUS: 1, LIKELY_SCAM: 2}
 
 
@@ -39,7 +42,7 @@ def format_report(report: Report) -> str:
         lines.append("")
     lines.append(f"Rule packs used: {', '.join(report.packs)}")
     lines.append(report.disclaimer)
-    return "\n".join(lines)
+    return _UNPRINTABLE.sub("?", "\n".join(lines))
 
 
 def _can_encode(text: str, encoding: str) -> bool:

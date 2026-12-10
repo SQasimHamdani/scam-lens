@@ -22,7 +22,7 @@ _SHORTENER_ALT = "|".join(re.escape(s) for s in sorted(SHORTENERS))
 _URL = re.compile(
     r"(?:https?://|www\.)[^\s<>\"'\)\]]+"
     rf"|\b(?:{_SHORTENER_ALT})/[^\s<>\"'\)\]]*"
-    r"|\b(?:[a-z0-9-]+\.)+[a-z]{2,}/[^\s<>\"'\)\]]*",
+    r"|(?<![\w-])(?<![\w-]\.)(?:[a-z0-9-]+\.)+[a-z]{2,}/[^\s<>\"'\)\]]*",
     re.IGNORECASE,
 )
 _TRAILING = ".,;:!?"
