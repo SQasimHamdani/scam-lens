@@ -12,7 +12,7 @@ from email.header import decode_header
 from html.parser import HTMLParser
 from typing import List, Optional, Sequence, Tuple
 
-from .analyzer import Finding, Report, _uses_brand, _verdict_for, analyze
+from .analyzer import Finding, Report, _snippet, _uses_brand, _verdict_for, analyze
 from .rules import Brand, Pack, load_pack
 from .urls import belongs_to, skeleton
 
@@ -67,7 +67,9 @@ def _header(message, name: str) -> str:
     for key, value in message.raw_items():
         if key.lower() == name:
             raw = str(value).encode("utf-8", "surrogateescape").decode("utf-8", "replace")
-            raw = " ".join(raw.split())[:_MAX_HEADER]  # real headers are far shorter
+            raw = " ".join(raw.split())
+            if len(raw) > _MAX_HEADER:  # keep both ends: the real address usually comes last
+                raw = raw[: _MAX_HEADER // 2] + " " + raw[-_MAX_HEADER // 2 :]
             try:
                 parts = decode_header(raw)
             except (ValueError, email.errors.HeaderParseError):  # a broken encoded word
@@ -102,8 +104,10 @@ def _sender_findings(sender: str, reply_to: str, brands: Sequence[Brand]) -> Lis
     if not domain:
         return findings
 
-    reply_domain = _split_address(reply_to)[1]
-    if reply_domain and _site(reply_domain) != _site(domain):
+    replies = [d.lower() for d in _ADDRESS.findall(reply_to)]
+    elsewhere = [d for d in replies if _site(d) != _site(domain)]
+    if elsewhere:
+        reply_domain = next((d for d in elsewhere if d in _FREE_MAIL), elsewhere[0])
         free = reply_domain in _FREE_MAIL and domain not in _FREE_MAIL
         findings.append(Finding(
             "reply-to-mismatch", "Replies go to a different address", 2 if free else 1,
@@ -136,6 +140,8 @@ def _sender_findings(sender: str, reply_to: str, brands: Sequence[Brand]) -> Lis
                 f"The name says {title} but the address is at {domain}, not an official domain ({official}).",
                 sender,
             ))
+    for finding in findings:
+        finding.evidence = _snippet(finding.evidence, 0, len(finding.evidence))
     return findings
 
 
