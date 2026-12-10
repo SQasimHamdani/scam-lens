@@ -6,6 +6,16 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-10
+### Added
+- `--email` checks a raw email (such as a saved `.eml` file): a Reply-To on another domain, a sender
+  name that shows another address or claims a brand, and a sender domain that imitates one. HTML and
+  encoded bodies are decoded; attachments are not read (#29).
+
+### Fixed
+- Terminal control codes in a message are no longer printed (#31).
+- A long run of text such as `a-a-a-...` no longer takes many seconds to scan for links (#31).
+
 ## [0.2.1] - 2026-12-07
 ### Fixed
 - Ordinary words that begin with a brand name, such as `amazonia`, `amazonas` and `amazonite`, are no
