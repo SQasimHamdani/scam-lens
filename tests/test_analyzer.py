@@ -320,3 +320,44 @@ def test_cli_still_reads_piped_code_page_text(monkeypatch, capsys):
     _pipe(monkeypatch, "Café: send me your OTP code now".encode("cp1252"))
     assert main(["--json"]) == 2
     assert "Caf�" not in capsys.readouterr().out
+
+
+GENUINE = [
+    "https://www.paypal.co.uk/x", "https://www.paypal.de", "https://www.paypal.com.au", "https://www.paypalobjects.com/a.png",
+    "https://www.amazon.fr/x", "https://www.amazon.co.jp/x", "https://www.amazon.com.br/x",
+    "https://login.microsoftonline.com/x", "https://www.microsoft365.com",
+    "https://www.google.co.uk/search", "https://www.google.com.pk", "https://accounts.google.de", "https://www.googlemail.com",
+    "https://www.dhl.co.uk/track", "https://www.dhl.fr", "https://www.whatsapp.net/x", "https://cdninstagram.com/x",
+    "https://www.facebook.net", "https://www.netflix.net",
+]
+HOSTING = [
+    "https://my-bucket.s3.amazonaws.com/f.pdf", "https://s3.us-east-1.amazonaws.com/x",
+    "https://lh3.googleusercontent.com/a", "https://fonts.googleapis.com/css",
+]
+FAKES = [
+    "https://paypal.co.uk.evil.example/x", "https://paypal-secure.example/x", "https://amazon-login.example/x",
+    "https://amazonaws.com.evil.example/x", "https://googleapis.com.evil.example/x",
+    "https://microsoftonline.evil.example/x", "https://google-co-uk.example/x", "https://dhl-parcel.example/x",
+]
+
+
+def imitates(url):
+    return {f.rule_id for f in analyze(f"See {url}", [load_pack("global")]).findings} & {
+        "lookalike-paypal", "lookalike-amazon", "lookalike-microsoft", "lookalike-google",
+        "lookalike-dhl", "lookalike-whatsapp", "lookalike-instagram", "lookalike-facebook", "lookalike-netflix",
+    }
+
+
+@pytest.mark.parametrize("url", GENUINE + HOSTING)
+def test_real_addresses_are_not_called_imitations(url):
+    assert imitates(url) == set()
+
+
+@pytest.mark.parametrize("url", FAKES)
+def test_fakes_are_still_called_imitations(url):
+    assert imitates(url)
+
+
+def test_a_hosting_link_in_a_message_about_the_brand_is_still_a_mismatch():
+    report = analyze("Your Amazon order: https://my-bucket.s3.amazonaws.com/f.pdf", [load_pack("global")])
+    assert "brand-mismatch-amazon" in ids(report)
