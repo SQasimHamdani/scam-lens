@@ -75,8 +75,12 @@ _BAIT = (
 
 
 # Ordinary words that begin with a longer brand name. "amazonass..." is left out so that
-# "amazonassist" still counts.
-_ORDINARY = re.compile(r"amazon(?:ia|ite|as(?!s))")
+# "amazonassist" still counts. The last two are hosting domains the brands run for their customers:
+# they are not the brand's own pages, but they do not imitate the brand either. Only the exact
+# domain is exempt, so "amazonaws.com.example.org" is still flagged.
+_ORDINARY = re.compile(
+    r"amazon(?:ia|ite|as(?!s)|aws(?=\.com$))|google(?:usercontent|apis)(?=\.com$)"
+)
 
 
 def _uses_brand(host: str, brand: str) -> bool:

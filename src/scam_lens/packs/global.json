@@ -168,18 +168,18 @@
     }
   ],
   "brands": [
-    {"name": "paypal", "domains": ["paypal.com", "paypal.me"]},
-    {"name": "amazon", "domains": ["amazon.com", "amazon.co.uk", "amazon.de", "amazon.in", "amazon.ca", "amazon.com.au", "amzn.to", "amzn.com"]},
+    {"name": "paypal", "domains": ["paypal.com", "paypal.me", "paypal.co.uk", "paypal.de", "paypal.fr", "paypal.it", "paypal.es", "paypal.ca", "paypal.com.au", "paypal.in", "paypalobjects.com"]},
+    {"name": "amazon", "domains": ["amazon.com", "amazon.co.uk", "amazon.de", "amazon.in", "amazon.ca", "amazon.com.au", "amazon.fr", "amazon.it", "amazon.es", "amazon.nl", "amazon.se", "amazon.pl", "amazon.co.jp", "amazon.com.br", "amazon.com.mx", "amazon.sg", "amazon.ae", "amazon.sa", "amazon.com.tr", "amzn.to", "amzn.com"]},
     {"name": "apple", "domains": ["apple.com", "icloud.com"]},
-    {"name": "microsoft", "domains": ["microsoft.com", "live.com", "office.com", "outlook.com"]},
-    {"name": "google", "domains": ["google.com", "gmail.com", "goo.gl", "g.co"]},
-    {"name": "netflix", "domains": ["netflix.com"]},
-    {"name": "dhl", "domains": ["dhl.com", "dhl.de"]},
+    {"name": "microsoft", "domains": ["microsoft.com", "live.com", "office.com", "outlook.com", "microsoftonline.com", "microsoft365.com"]},
+    {"name": "google", "domains": ["google.com", "gmail.com", "googlemail.com", "goo.gl", "g.co", "google.co.uk", "google.com.pk", "google.de", "google.fr", "google.ca", "google.com.au", "google.co.in", "google.es", "google.it", "google.co.jp", "google.com.br"]},
+    {"name": "netflix", "domains": ["netflix.com", "netflix.net"]},
+    {"name": "dhl", "domains": ["dhl.com", "dhl.de", "dhl.co.uk", "dhl.fr", "dhl.es", "dhl.it", "dhl.nl", "dhl.com.au"]},
     {"name": "fedex", "domains": ["fedex.com"]},
     {"name": "ups", "domains": ["ups.com"]},
     {"name": "usps", "domains": ["usps.com"]},
-    {"name": "whatsapp", "domains": ["whatsapp.com", "wa.me"]},
-    {"name": "facebook", "domains": ["facebook.com", "fb.com", "fb.me"]},
-    {"name": "instagram", "domains": ["instagram.com"]}
+    {"name": "whatsapp", "domains": ["whatsapp.com", "whatsapp.net", "wa.me"]},
+    {"name": "facebook", "domains": ["facebook.com", "facebook.net", "fb.com", "fb.me"]},
+    {"name": "instagram", "domains": ["instagram.com", "cdninstagram.com"]}
   ]
 }
