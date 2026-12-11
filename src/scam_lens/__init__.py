@@ -4,7 +4,7 @@ from .analyzer import LIKELY_SCAM, NO_KNOWN_RED_FLAGS, SUSPICIOUS, Finding, Repo
 from .mail import analyze_email
 from .rules import Pack, list_packs, load_pack, load_pack_file
 
-__version__ = "0.3.0"
+__version__ = "0.3.1"
 
 __all__ = [
     "analyze", "analyze_email", "Report", "Finding", "Pack", "load_pack", "load_pack_file", "list_packs",
