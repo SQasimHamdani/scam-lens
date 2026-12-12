@@ -24,7 +24,7 @@
       "weight": 2,
       "explanation": "Messages that say your account will be locked, suspended or closed unless you click are a classic phishing hook.",
       "patterns": [
-        "\\b(?:account|card|wallet|number|sim)\\b[^.!?\\n]{0,40}\\b(?:suspended|locked|blocked|deactivated|closed|limited|disabled)\\b",
+        "\\b(?:account|card|wallet|number|sim|subscription|apple id|mailbox)\\b[^.!?\\n]{0,40}\\b(?:suspended|locked|blocked|deactivated|closed|limited|disabled)\\b",
         "\\bunusual (?:activity|sign[- ]?in|login)\\b",
         "\\bverify your (?:account|identity|details|information)\\b",
         "\\bconfirm your (?:account|identity|details)\\b"
@@ -32,12 +32,13 @@
     },
     {
       "id": "credential-request",
-      "title": "Asks you to share a code, PIN or password",
+      "title": "Asks you to share a code, PIN, password or card details",
       "weight": 3,
       "skip_if_negated": true,
-      "explanation": "No genuine bank, wallet or service will ask you to send or read out a one-time code, PIN, password or card security code.",
+      "explanation": "No genuine bank, wallet or service will ask you to send or read out a one-time code, PIN, password card security code or card details.",
       "patterns": [
-        "\\b(?:send|share|reply with|reply|enter|provide|confirm|give|tell|forward|read out|submit)\\b[^.!?\\n]{0,30}\\b(?:otp|one[- ]time (?:pass)?(?:code|word)|verification code|security code|pin|password|passcode|cvv|cvc|card number)\\b"
+        "\\b(?:send|share|reply with|reply|enter|provide|confirm|give|tell|forward|read out|submit)\\b[^.!?\\n]{0,30}\\b(?:otp|one[- ]time (?:pass)?(?:code|word)|verification code|security code|pin|password|passcode|cvv|cvc|card number)\\b",
+        "\\b(?:send|share|enter|provide|confirm|give|submit|reply with)\\b[^.!?\\n]{0,25}\\b(?:card|bank account) (?:details|info\\w*|number)\\b"
       ]
     },
     {
@@ -48,13 +49,14 @@
       "explanation": "Unexpected prizes, lotteries and rewards you never entered are used to lure you into paying a fee or giving details.",
       "patterns": [
         "\\byou(?:'ve| have)? (?:been selected|won)\\b",
-        "\\b(?:lottery|lucky draw|sweepstakes?)\\b",
+        "\\b(?:lottery|lucky draw|sweepstakes?)\\b(?![^.!?\\n]{0,40}\\b(?:will be announced|results?|terms|rules)\\b)",
         "\\bclaim your (?:reward|prize|gift|bonus|refund)\\b",
         "\\bcongratulations\\b[^.!?\\n]{0,60}\\b(?:won|winner|selected|prize)\\b"
       ]
     },
     {
       "id": "unusual-payment",
+      "group": "payment-demand",
       "title": "Asks for payment in a hard-to-trace way",
       "weight": 2,
       "explanation": "Gift cards, crypto and wire transfers are favoured by scammers because they are hard to reverse or trace.",
@@ -71,7 +73,7 @@
       "weight": 2,
       "explanation": "Fake courier messages ask for a small 'redelivery' or customs fee, or for your address and card details.",
       "patterns": [
-        "\\b(?:parcel|package|delivery|shipment)\\b[^.!?\\n]{0,60}\\b(?:fee|customs|redeliver\\w*|re-?schedule|unable to deliver|failed|on hold)\\b"
+        "\\b(?:parcel|package|delivery|shipment)\\b[^.!?\\n]{0,60}\\b(?:fee|customs|redeliver\\w*|re-?schedule|unable to deliver|failed|on hold|(?:could not|couldn't|cannot|can't) be delivered|incorrect address|undeliverable)\\b"
       ]
     },
     {
@@ -82,7 +84,9 @@
       "patterns": [
         "\\b(?:arrest warrant|will be arrested|legal action|lawsuit|prosecuted|police case)\\b",
         "\\bwarrant\\b[^.!?\\n]{0,40}\\b(?:issued|in your name|against you)\\b",
-        "\\bavoid (?:arrest|prosecution|legal action)\\b"
+        "\\bavoid (?:arrest|prosecution|legal action)\\b",
+        "\\bface (?:arrest|prosecution|legal action|jail)\\b",
+        "\\bback taxes\\b[^.!?\\n]{0,60}\\b(?:pay|owe|owed)\\b|\\bowe\\b[^.!?\\n]{0,20}\\bback taxes\\b"
       ]
     },
     {
@@ -122,7 +126,8 @@
       "weight": 2,
       "explanation": "Guaranteed returns, doubled money and high pay for simple remote tasks are hallmarks of investment and job scams.",
       "patterns": [
-        "\\bguaranteed (?:returns?|profits?|income)\\b",
+        "\\bguaranteed\\b[^.!?\\n]{0,30}\\b(?:returns?|profits?|income)\\b",
+        "\\b\\d{1,3}% (?:daily|weekly|monthly)\\b[^.!?\\n]{0,20}\\b(?:profit|returns?|interest)\\b|\\b(?:daily|weekly|monthly) (?:profit|returns?)\\b[^.!?\\n]{0,20}\\b\\d{1,3}%",
         "\\bdouble your (?:money|investment)\\b",
         "\\bearn\\b[^.!?\\n]{0,25}\\b(?:per day|daily|a day|per hour)\\b",
         "\\bwork from home\\b[^.!?\\n]{0,40}\\b(?:earn|income|salary|\\$|usd)\\b"
@@ -153,7 +158,8 @@
       "weight": 3,
       "explanation": "Remote-access tools and unknown APK files give a scammer control of your phone or computer and your banking apps.",
       "patterns": [
-        "\\b(?:install|download|open)\\b[^.!?\\n]{0,40}\\b(?:anydesk|teamviewer|quicksupport|rustdesk|\\.apk)\\b"
+        "\\b(?:install|download|open)\\b[^.!?\\n]{0,40}\\b(?:anydesk|teamviewer|quicksupport|rustdesk|\\.apk)\\b",
+        "\\b(?:teamviewer|anydesk|quicksupport|rustdesk)\\b[^.!?\\n]{0,30}\\b(?:code|id|password|number)\\b"
       ]
     },
     {
@@ -164,6 +170,49 @@
       "patterns": [
         "\\bclick (?:the |on the |this )?(?:link|here|below)\\b",
         "\\btap (?:the |on the |this )?(?:link|here|below)\\b"
+      ]
+    },
+    {
+      "id": "advance-fee",
+      "title": "Offers a share of a large sum for your help",
+      "weight": 2,
+      "explanation": "Stories about inheritances, frozen funds or a stranger who needs your help to move money end with a request for fees or your bank details.",
+      "patterns": [
+        "\\b(?:need|require|want) your (?:help|assistance)\\b[^.!?\\n]{0,40}\\b(?:transfer|move|release|claim)\\b",
+        "\\b\\d{1,2}% (?:of (?:the )?(?:funds|money|total|amount)|for your (?:help|assistance|trouble))",
+        "\\byou will (?:receive|get|earn)\\b[^.!?\\n]{0,15}\\b\\d{1,2}%",
+        "\\b(?:inheritance|next of kin|unclaimed funds?)\\b[^.!?\\n]{0,60}\\b(?:transfer|beneficiary|release)\\b",
+        "\\b(?:beneficiary)\\b[^.!?\\n]{0,40}\\b(?:inheritance|funds|million)\\b|\\b(?:inheritance|funds)\\b[^.!?\\n]{0,40}\\bbeneficiary\\b",
+        "\\b(?:soldier|deployed|overseas)\\b[^.!?\\n]{0,60}\\bneed\\b[^.!?\\n]{0,30}\\b(?:inheritance|funds|money)\\b"
+      ]
+    },
+    {
+      "id": "crypto-doubling",
+      "group": "payment-demand",
+      "title": "Promises to multiply cryptocurrency you send",
+      "weight": 3,
+      "explanation": "Nobody returns more crypto than you send them. These offers are a way to take the coins.",
+      "patterns": [
+        "\\b(?:send|deposit|transfer)\\b(?:[^.!?\\n]|\\d\\.\\d){0,40}\\b(?:btc|bitcoin|eth|usdt|crypto)\\b[^\\n]{0,80}\\b(?:return|send back|give back|double|twice|multiply|2x)"
+      ]
+    },
+    {
+      "id": "tech-support",
+      "title": "Claims there is a virus on your device",
+      "weight": 2,
+      "explanation": "Unprompted warnings about a virus on your computer are the start of a fake tech-support scam that asks for remote access or payment.",
+      "patterns": [
+        "\\b(?:fix|remove|clean|repair)\\b[^.!?\\n]{0,25}\\b(?:virus|malware)\\b[^.!?\\n]{0,25}\\b(?:on|in) your\\b",
+        "\\byour (?:computer|pc|laptop|phone|device)\\b[^.!?\\n]{0,30}\\b(?:is|has been|was) (?:infected|hacked|compromised)\\b"
+      ]
+    },
+    {
+      "id": "callback-charge",
+      "title": "Asks you to call a number to cancel a charge",
+      "weight": 2,
+      "explanation": "Fake charge alerts give a phone number so that you call the scammer, who then asks for card details or remote access.",
+      "patterns": [
+        "\\bcall\\b[^.!?\\n]{0,15}(?:\\+?\\d[\\d() -]{6,}|(?:this|the following) number)[^.!?\\n]{0,20}\\bto (?:cancel|dispute|stop|reverse)\\b"
       ]
     }
   ],
