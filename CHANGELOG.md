@@ -6,6 +6,21 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-13
+### Added
+- Links written without `http://` or a path, such as `bank-login.example.top`, are now found and
+  checked like any other link (#37).
+- New rules: advance-fee and inheritance stories, crypto "send and I will double it" offers, fake
+  virus warnings, and "call this number to cancel the charge" (#37).
+- Wider patterns: a locked subscription or Apple ID, requests for card details, "guaranteed 20% weekly
+  profit", "face arrest", a TeamViewer code request, and "could not be delivered, incorrect address" (#37).
+
+### Fixed
+- An announcement that lucky draw winners "will be announced" is no longer read as a prize claim (#37).
+
+On a set of 20 typical scam messages, 19 are now flagged, up from 9; a set of harmless messages is
+unchanged.
+
 ## [0.3.1] - 2026-12-12
 ### Fixed
 - Genuine addresses of the listed brands are no longer reported as imitations: country sites of PayPal,
