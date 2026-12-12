@@ -97,10 +97,11 @@ for finding in report.findings:
 ## What it checks
 
 - **Wording:** urgency, account-suspension threats, requests for OTP/PIN/password, prize and
-  lottery claims, gift-card/crypto payment demands, fake delivery fees, arrest and legal threats,
+  lottery claims, gift-card/crypto payment demands, crypto "send and I will double it" offers, requests for card details,
+  inheritance and "help me move money" stories, fake virus warnings, "call this number to cancel the charge", fake delivery fees, arrest and legal threats,
   "guaranteed returns", secrecy requests, "Hi Mum, new number" impersonation, remote-access apps.
   Phrases such as *"Do not share your OTP"* are recognised as warnings, not requests.
-- **Links:** shorteners, raw IP addresses, look-alike (punycode) domains, the `user@host` trick,
+- **Links** (also when written without `http://`, such as `bank-login.example.top`): shorteners, raw IP addresses, look-alike (punycode) domains, the `user@host` trick,
   heavily abused domain endings, and links that imitate or contradict a brand named in the message.
 - **Email headers** (with `--email`): a Reply-To on a different domain, a sender name that shows
   another address or claims a brand, and a sender domain that imitates one. HTML and encoded

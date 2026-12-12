@@ -19,10 +19,18 @@ SHORTENERS = frozenset(
 ABUSED_TLDS = frozenset({"top", "xyz", "click", "icu", "cfd", "sbs", "rest", "buzz", "cyou", "monster"})
 
 _SHORTENER_ALT = "|".join(re.escape(s) for s in sorted(SHORTENERS))
+# Endings that are common enough in links to treat a bare "name.ending" as a link. A short list on
+# purpose: "readme.md" or "e.g." must not look like a web address.
+_BARE_TLDS = "|".join(sorted(ABUSED_TLDS | {
+    "com", "net", "org", "info", "biz", "co", "io", "me", "online", "site", "live", "shop", "store",
+    "app", "link", "vip", "pk", "uk", "in", "us",
+}))
 _URL = re.compile(
     r"(?:https?://|www\.)[^\s<>\"'\)\]]+"
     rf"|\b(?:{_SHORTENER_ALT})/[^\s<>\"'\)\]]*"
-    r"|(?<![\w-])(?<![\w-]\.)(?:[a-z0-9-]+\.)+[a-z]{2,}/[^\s<>\"'\)\]]*",
+    r"|(?<![\w-])(?<![\w-]\.)(?:[a-z0-9-]+\.)+[a-z]{2,}/[^\s<>\"'\)\]]*"
+    # No path: only with a known ending, and not part of an email address.
+    rf"|(?<![\w@.-])(?:[a-z0-9-]+\.)+(?:{_BARE_TLDS})(?![\w@-]|\.\w)",
     re.IGNORECASE,
 )
 _TRAILING = ".,;:!?"
