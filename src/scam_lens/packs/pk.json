@@ -34,6 +34,16 @@
       ]
     },
     {
+      "id": "pk-pin-request",
+      "title": "Asks you (in Roman Urdu) to send your PIN, OTP or password",
+      "weight": 3,
+      "explanation": "Wallet and bank staff never ask you to send or tell them your PIN, OTP or password, in any language.",
+      "patterns": [
+        "\\b(?:pin|otp|password|code)\\b[^.!?\\n]{0,30}\\b(?:bhej|bhejo|bhejain|bhejen|bhejna|bataen|batain|batayen|batao|btao|share kar)\\w*",
+        "\\b(?:bhej|bhejo|bhejain|bhejen|batao|batain|bataen)\\w*[^.!?\\n]{0,15}\\b(?:pin|otp|password)\\b"
+      ]
+    },
+    {
       "id": "pk-mobile-wallet",
       "group": "account-threat",
       "title": "Mobile wallet or account 'limited/blocked' warning",

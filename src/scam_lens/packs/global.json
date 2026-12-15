@@ -130,7 +130,8 @@
         "\\b\\d{1,3}% (?:daily|weekly|monthly)\\b[^.!?\\n]{0,20}\\b(?:profit|returns?|interest)\\b|\\b(?:daily|weekly|monthly) (?:profit|returns?)\\b[^.!?\\n]{0,20}\\b\\d{1,3}%",
         "\\bdouble your (?:money|investment)\\b",
         "\\bearn\\b[^.!?\\n]{0,25}\\b(?:per day|daily|a day|per hour)\\b",
-        "\\bwork from home\\b[^.!?\\n]{0,40}\\b(?:earn|income|salary|\\$|usd)\\b"
+        "\\bwork from home\\b[^.!?\\n]{0,40}\\b(?:earn|income|salary|\\$|usd)\\b",
+        "\\bearn\\s+(?:rs\\.?|pkr|inr|usd|\\$)\\s*[\\d,]+[^.!?\\n]{0,15}\\b(?:per day|daily|a day|per hour)\\b"
       ]
     },
     {
