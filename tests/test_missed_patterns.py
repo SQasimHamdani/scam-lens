@@ -59,3 +59,25 @@ HARMLESS = [
 @pytest.mark.parametrize("text", HARMLESS)
 def test_harmless_messages_stay_quiet(text):
     assert analyze(text, PACKS).verdict == NO_KNOWN_RED_FLAGS
+
+
+MISSED_PK = [
+    ("Aap ka JazzCash account band ho jaye ga. Foran apna PIN bhej dein 0300-1234567 par.", "pk-pin-request"),
+    ("Apna OTP batao warna account block ho jaye ga.", "pk-pin-request"),
+    ("Earn Rs. 5000 daily from home, just message us to join.", "too-good"),
+    ("Earn PKR 3,000 per day with simple online tasks.", "too-good"),
+]
+
+
+@pytest.mark.parametrize("text,rule", MISSED_PK)
+def test_roman_urdu_pin_request_and_rupee_earnings_are_reported(text, rule):
+    assert rule in ids(text)
+
+
+@pytest.mark.parametrize("text", [
+    "Aap ka PIN kabhi kisi se share na karein.",
+    "Your OTP is 482913. Do not share it with anyone.",
+    "Earn rewards points on every purchase at our store.",
+])
+def test_benign_look_alikes_stay_clean(text):
+    assert not ids(text) & {"pk-pin-request", "too-good"}
