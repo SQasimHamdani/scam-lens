@@ -6,6 +6,11 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-17
+### Fixed
+- Roman-Urdu requests to send a PIN, OTP or password (for example "apna PIN bhej dein") are now reported (#40).
+- "Earn Rs. 5000 daily" and similar promises are no longer missed because of the full stop in "Rs." (#40).
+
 ## [0.4.0] - 2026-12-13
 ### Added
 - Links written without `http://` or a path, such as `bank-login.example.top`, are now found and
