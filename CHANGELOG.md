@@ -6,6 +6,14 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.4.2] - 2026-12-22
+### Fixed
+- Genuine safety warnings are no longer reported as scams: Roman Urdu ("apna PIN kisi ko na batayen", "OTP mat batain") and English ("do not install AnyDesk", "we will never ask you to pay using gift cards", "do not tell anyone your PIN").
+- "Do not delay, send the OTP" and "do not tell anyone, send your PIN" are no longer excused by the words "do not".
+
+### Added
+- Three scams that were missed: the "your electricity will be disconnected tonight, call this officer" message, "aap ka inaam nikla hai", and "money reached you by mistake, send it back" (English, and Roman Urdu in the `pk` pack).
+
 ## [0.4.1] - 2026-12-17
 ### Fixed
 - Roman-Urdu requests to send a PIN, OTP or password (for example "apna PIN bhej dein") are now reported (#40).
