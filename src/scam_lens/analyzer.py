@@ -20,7 +20,30 @@ DISCLAIMER = (
     "you already trust, never the ones inside the message."
 )
 
-_NEGATION = re.compile(r"(?:\bnot\b|\bnever\b|n't\b|\bno ?one\b|\bnobody\b)[^.!?\n]{0,30}$", re.IGNORECASE)
+# "not" or "never" excuses what follows, except in phrases that push the reader on ("do not delay, send ...").
+_NEGATION = re.compile(
+    r"(?:\bnot\b|\bnever\b|n't\b|\bno ?one\b|\bnobody\b)"
+    r"(?!\s+(?:delay|hesitate|wait|worry|forget|miss|panic)\b)[^.!?\n]{0,30}$",
+    re.IGNORECASE,
+)
+# Roman Urdu puts "na"/"mat"/"nahi" just before the verb. "nahi mila to bhejain" is a condition, not a warning.
+_NEGATION_UR = re.compile(r"\b(?:na|nah|mat|nahi|nahin)\b(?:\s+(?!toh?\b)\w+){0,2}\s*$", re.IGNORECASE)
+# A fresh instruction after a comma ("do not go to the bank, buy gift cards") is not covered by an earlier "not".
+_NEW_INSTRUCTION = re.compile(
+    r"[,;]\s*(?:(?:please|just|then|instead|now)\s+)?(?:buy|send|pay|share|install|download|open|enter|provide|"
+    r"confirm|give|forward|submit|reply|transfer|deposit|purchase|get|verify)\b",
+    re.IGNORECASE,
+)
+
+
+def _negated(text: str, position: int) -> bool:
+    """True if the words just before ``position`` forbid what follows."""
+    start = max(0, position - 40)
+    before = text[start:position]
+    negator = _NEGATION.search(before) or _NEGATION_UR.search(before)
+    if not negator:
+        return False
+    return not _NEW_INSTRUCTION.search(text[start + negator.start(): position + 12])
 
 
 @dataclass
@@ -104,6 +127,19 @@ def _verdict_for(score: int) -> str:
     return LIKELY_SCAM
 
 
+def _first_hit(pattern: "re.Pattern[str]", text: str, skip_if_negated: bool) -> "Optional[re.Match[str]]":
+    # A pattern may name its verb, where the forbidding word sits in "OTP kisi ko na batayen".
+    verb = "verb" if "verb" in pattern.groupindex else 0
+    position = 0
+    while True:
+        match = pattern.search(text, position)
+        if not match or not (skip_if_negated and _negated(text, match.start(verb))):
+            return match
+        # The excused words may have swallowed a fresh instruction ("do not tell anyone, send your PIN").
+        fresh = _NEW_INSTRUCTION.search(text, match.start(), match.end())
+        position = fresh.start() if fresh and fresh.start() > match.start() else match.end()
+
+
 def analyze(text: str, packs: Optional[Sequence[Pack]] = None) -> Report:
     """Analyse ``text`` against the given packs (default: the bundled ``global`` pack)."""
     if packs is None:
@@ -119,12 +155,7 @@ def analyze(text: str, packs: Optional[Sequence[Pack]] = None) -> Report:
             if rule.id in findings:
                 continue
             for pattern in rule.patterns:
-                hit = None
-                for match in pattern.finditer(text):
-                    if rule.skip_if_negated and _NEGATION.search(text[max(0, match.start() - 40): match.start()]):
-                        continue
-                    hit = match
-                    break
+                hit = _first_hit(pattern, text, rule.skip_if_negated)
                 if hit:
                     if rule.group:
                         # Keep the heavier rule, then the one that matched more text.

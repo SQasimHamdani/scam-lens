@@ -59,6 +59,7 @@
       "group": "payment-demand",
       "title": "Asks for payment in a hard-to-trace way",
       "weight": 2,
+      "skip_if_negated": true,
       "explanation": "Gift cards, crypto and wire transfers are favoured by scammers because they are hard to reverse or trace.",
       "patterns": [
         "\\bgift ?cards?\\b",
@@ -107,7 +108,8 @@
       "explanation": "Fake utility messages threaten disconnection tonight to rush a payment. Check your bill on the provider's own app or website.",
       "patterns": [
         "\\b(?:disconnected|cut off|terminated)\\b[^.!?\\n]{0,60}\\b(?:unless|until) (?:you )?(?:pay|settle)\\b",
-        "\\b(?:unpaid|overdue)\\b[^.!?\\n]{0,40}\\b(?:disconnect\\w*|cut off|terminat\\w*)\\b"
+        "\\b(?:unpaid|overdue)\\b[^.!?\\n]{0,40}\\b(?:disconnect\\w*|cut off|terminat\\w*)\\b",
+        "\\b(?:electricity|power|bijli)\\b[^\\n]{0,60}?\\bdisconnected\\s+tonight\\b[^\\n]{0,160}?\\b(?:call|contact|whatsapp)\\b[^\\n]{0,30}?(?:\\bofficer\\b|\\d[\\d -]{6,}\\d)"
       ]
     },
     {
@@ -140,7 +142,7 @@
       "weight": 2,
       "explanation": "Scammers isolate victims so friends and family cannot spot the scam.",
       "patterns": [
-        "\\bdo(?: not|n't) tell (?:anyone|anybody|your family|your bank)\\b",
+        "\\bdo(?: not|n't) tell (?:anyone|anybody|your family|your bank)\\b(?!\\s+(?:your|this|the)\\s+(?:pin|otp|password|passcode|code|cvv)\\b)",
         "\\bkeep (?:this|it) (?:a )?(?:secret|confidential|between us)\\b"
       ]
     },
@@ -157,6 +159,7 @@
       "id": "remote-access",
       "title": "Asks you to install an app or remote-access tool",
       "weight": 3,
+      "skip_if_negated": true,
       "explanation": "Remote-access tools and unknown APK files give a scammer control of your phone or computer and your banking apps.",
       "patterns": [
         "\\b(?:install|download|open)\\b[^.!?\\n]{0,40}\\b(?:anydesk|teamviewer|quicksupport|rustdesk|\\.apk)\\b",
@@ -214,6 +217,16 @@
       "explanation": "Fake charge alerts give a phone number so that you call the scammer, who then asks for card details or remote access.",
       "patterns": [
         "\\bcall\\b[^.!?\\n]{0,15}(?:\\+?\\d[\\d() -]{6,}|(?:this|the following) number)[^.!?\\n]{0,20}\\bto (?:cancel|dispute|stop|reverse)\\b"
+      ]
+    },
+    {
+      "id": "wrong-transfer",
+      "group": "wrong-transfer",
+      "title": "Says money reached you by mistake and asks for it back",
+      "weight": 2,
+      "explanation": "A common payment scam: the 'mistaken' money is fake or will be reversed, and what you send back is yours. Check your balance in the official app; a real mistake is reversed by the bank or wallet.",
+      "patterns": [
+        "\\b(?:sent|transferred)\\b[^\\n]{0,30}?(?:\\brs\\.?|\\bpkr\\b|\\binr\\b|\\brupees\\b|\\bmoney\\b|\\bamount\\b|[$£€₹])[^\\n]{0,60}?\\bby mistake\\b[^\\n]{0,60}?\\b(?:send|return|transfer)\\b[^.!?\\n]{0,20}\\bback\\b"
       ]
     }
   ],

@@ -30,17 +30,20 @@
       "explanation": "Surprise prize, 'inam' or lucky-draw messages that ask for a fee or personal details are almost always scams.",
       "patterns": [
         "\\b(?:inam|inaam|lucky draw|prize bond)\\b[^.!?\\n]{0,80}\\b(?:won|winner|claim|congratulations|selected|call|click)\\b",
-        "\\b(?:mubarak|mubarik)\\b[^.!?\\n]{0,60}\\b(?:inam|inaam|jeeta|jeet)\\b"
+        "\\b(?:mubarak|mubarik)\\b[^.!?\\n]{0,60}\\b(?:inam|inaam|jeeta|jeet)\\b",
+        "\\b(?:inam|inaam)\\b[^.!?\\n]{0,30}\\b(?:nikla|nikal aya|laga)\\b"
       ]
     },
     {
       "id": "pk-pin-request",
       "title": "Asks you (in Roman Urdu) to send your PIN, OTP or password",
       "weight": 3,
+      "skip_if_negated": true,
       "explanation": "Wallet and bank staff never ask you to send or tell them your PIN, OTP or password, in any language.",
       "patterns": [
-        "\\b(?:pin|otp|password|code)\\b[^.!?\\n]{0,30}\\b(?:bhej|bhejo|bhejain|bhejen|bhejna|bataen|batain|batayen|batao|btao|share kar)\\w*",
-        "\\b(?:bhej|bhejo|bhejain|bhejen|batao|batain|bataen)\\w*[^.!?\\n]{0,15}\\b(?:pin|otp|password)\\b"
+        "\\b(?:pin|otp|password|code)\\b[^.!?\\n]{0,30}?\\b(?P<verb>(?:bhej|bhejo|bhejain|bhejen|bhejna|bataen|batain|batayen|batao|btao|share kar)\\w*)",
+        "\\b(?P<verb>(?:bhej|bhejo|bhejain|bhejen|batao|batain|bataen)\\w*)[^.!?\\n]{0,15}\\b(?:pin|otp|password)\\b",
+        "\\b(?:pin|otp|password|code)\\b[^\\n]{0,80}?\\b(?:humein|hamein|humen|hamen|mujhe|mujhay)\\b[^.!?\\n]{0,20}?\\b(?P<verb>(?:bhej|bataen|batain|batayen|batao|btao)\\w*)"
       ]
     },
     {
@@ -51,6 +54,16 @@
       "explanation": "Fake alerts say your mobile wallet is limited or blocked and ask for a PIN, CNIC or OTP. Wallet providers never ask for your PIN or OTP by message or call.",
       "patterns": [
         "\\b(?:mobile (?:wallet|account)|wallet)\\b[^.!?\\n]{0,50}\\b(?:blocked|limited|suspended|closed|verify)\\b"
+      ]
+    },
+    {
+      "id": "pk-wrong-transfer",
+      "group": "wrong-transfer",
+      "title": "Says money reached you by mistake and asks for it back",
+      "weight": 2,
+      "explanation": "A common wallet scam: a fake 'you received' text, then a call asking you to send the money back. Check your balance in the official app first; a real mistake is reversed by the wallet provider.",
+      "patterns": [
+        "\\b(?:ghalti|galti) se\\b[^\\n]{0,60}?\\b(?:rupay|rupaye|rupees?|rs|paise|paisay|raqam|balance)\\b[^\\n]{0,80}?\\bwapas\\b[^.!?\\n]{0,25}?\\b(?:bhej(?:ain|en|o)\\b|(?:bhej|send|kar|transfer)\\w*\\s+(?:dein|den|do|dain|dijiye|dijiyega)\\b)"
       ]
     }
   ],
