@@ -65,6 +65,27 @@
       "patterns": [
         "\\b(?:ghalti|galti) se\\b[^\\n]{0,60}?\\b(?:rupay|rupaye|rupees?|rs|paise|paisay|raqam|balance)\\b[^\\n]{0,80}?\\bwapas\\b[^.!?\\n]{0,25}?\\b(?:bhej(?:ain|en|o)\\b|(?:bhej|send|kar|transfer)\\w*\\s+(?:dein|den|do|dain|dijiye|dijiyega)\\b)"
       ]
+    },
+    {
+      "id": "pk-kyc-block",
+      "group": "account-threat",
+      "title": "Says your KYC is due or your account will be blocked",
+      "weight": 2,
+      "explanation": "Fake 'KYC update' messages are used to steal CNIC photos, card details and OTPs. Banks and wallets update KYC in the official app or at a branch, never through a link or a number in a message.",
+      "patterns": [
+        "\\bkyc\\b[^\\n]{0,80}?\\b(?:warna|nahi to|nahin to|otherwise)\\b",
+        "\\b(?:account|sim|card|wallet)\\b[^.!?\\n]{0,30}?\\b(?:block|band|suspend)\\s+(?:ho|kar)\\w*"
+      ]
+    },
+    {
+      "id": "pk-new-number",
+      "group": "family-impersonation",
+      "title": "'My phone is broken, this is my new number' pattern",
+      "weight": 2,
+      "explanation": "Scammers pose as a relative on a new number and then ask for urgent money. Call the person on their old number first.",
+      "patterns": [
+        "\\bphone\\b[^.!?\\n]{0,30}?\\b(?:kharab|toot|gum|kho|gir)\\b[^\\n]{0,60}?\\b(?:naya|new|temporary|temp|dusra)\\s+number\\b[^\\n]{0,100}?\\b(?:paise|paisay|rupay|rupaye|raqam|bhej\\w*|transfer|jazzcash|easypaisa|urgent|jaldi|zaroori)\\b|\\b(?:naya|new|temporary|temp)\\s+number\\b[^\\n]{0,60}?\\bphone\\b[^.!?\\n]{0,30}?\\b(?:kharab|toot|gum|kho|gir)\\b[^\\n]{0,100}?\\b(?:paise|paisay|rupay|rupaye|raqam|bhej\\w*|transfer|jazzcash|easypaisa|urgent|jaldi|zaroori)\\b"
+      ]
     }
   ],
   "brands": []

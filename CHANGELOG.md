@@ -6,6 +6,15 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.4.3] - 2026-12-23
+### Added
+- Paid-task job scams ("get paid Rs 150 per like", "salary Rs 5000 to 20000 per day", "we pay for each task", "daily salary guaranteed") are reported by the `too-good` rule.
+- Roman Urdu "KYC update ... warna account block ho jayega" is reported (`pk-kyc-block`).
+- "My phone is broken, this is my temporary number" followed by a request for money is reported, in English and Roman Urdu (`pk-new-number`), and "Hello Mum, I dropped my phone, I am using a friend's number" is caught by `family-impersonation`.
+
+### Notes
+- Ordinary messages stay quiet: "salary is paid per day worked", "pay per click report", "paid per review after QA", "update your KYC at the branch", "my phone is broken, calling from the lab".
+
 ## [0.4.2] - 2026-12-22
 ### Fixed
 - Genuine safety warnings are no longer reported as scams: Roman Urdu ("apna PIN kisi ko na batayen", "OTP mat batain") and English ("do not install AnyDesk", "we will never ask you to pay using gift cards", "do not tell anyone your PIN").
