@@ -133,7 +133,10 @@
         "\\bdouble your (?:money|investment)\\b",
         "\\bearn\\b[^.!?\\n]{0,25}\\b(?:per day|daily|a day|per hour)\\b",
         "\\bwork from home\\b[^.!?\\n]{0,40}\\b(?:earn|income|salary|\\$|usd)\\b",
-        "\\bearn\\s+(?:rs\\.?|pkr|inr|usd|\\$)\\s*[\\d,]+[^.!?\\n]{0,15}\\b(?:per day|daily|a day|per hour)\\b"
+        "\\bearn\\s+(?:rs\\.?|pkr|inr|usd|\\$)\\s*[\\d,]+[^.!?\\n]{0,15}\\b(?:per day|daily|a day|per hour)\\b",
+        "\\bsalary\\b[^!?\\n]{0,25}?(?:rs\\.?|pkr|inr|usd|\\$)\\s*[\\d,]+[^.!?\\n]{0,25}?\\b(?:per day|daily|a day)\\b",
+        "\\b(?:high|big|huge|good)\\s+(?:daily|per day)\\s+(?:salary|income|pay)\\b|\\bdaily\\s+(?:salary|income|pay)\\s+(?:is\\s+)?guaranteed\\b",
+        "\\b(?:pay|paid|get paid|earn)\\b[^!?\\n]{0,20}?(?:rs\\.?|pkr|inr|usd|\\$)\\s*[\\d,]+\\s*(?:per|for each|for every)\\s+(?:task|like|follow)\\b|\\bwe pay\\b[^.!?\\n]{0,15}\\b(?:for each|for every|per)\\s+(?:task|like|follow)\\b"
       ]
     },
     {
@@ -152,7 +155,8 @@
       "weight": 2,
       "explanation": "Scammers pose as a child or relative on a new number and then ask for urgent money. Call the person on their old number first.",
       "patterns": [
-        "\\b(?:hi|hello|hey) (?:mum|mom|dad)\\b[^.!?\\n]{0,80}\\b(?:new number|lost my phone|broke my phone|new phone)\\b"
+        "\\b(?:hi|hello|hey) (?:mum|mom|dad)\\b[^.!?\\n]{0,80}\\b(?:new number|lost my phone|broke my phone|new phone|dropped my phone|using (?:a|my) friend'?s? (?:number|phone))\\b",
+        "\\bphone\\b[^.!?\\n]{0,40}\\b(?:broken|damaged|lost|dropped)\\b[^\\n]{0,60}\\b(?:temporary|temp|new) number\\b[^\\n]{0,100}?\\b(?:send|pay|transfer|urgent\\w*|money|loan|borrow)\\b"
       ]
     },
     {
