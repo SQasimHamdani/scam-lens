@@ -136,7 +136,9 @@
         "\\bearn\\s+(?:rs\\.?|pkr|inr|usd|\\$)\\s*[\\d,]+[^.!?\\n]{0,15}\\b(?:per day|daily|a day|per hour)\\b",
         "\\bsalary\\b[^!?\\n]{0,25}?(?:rs\\.?|pkr|inr|usd|\\$)\\s*[\\d,]+[^.!?\\n]{0,25}?\\b(?:per day|daily|a day)\\b",
         "\\b(?:high|big|huge|good)\\s+(?:daily|per day)\\s+(?:salary|income|pay)\\b|\\bdaily\\s+(?:salary|income|pay)\\s+(?:is\\s+)?guaranteed\\b",
-        "\\b(?:pay|paid|get paid|earn)\\b[^!?\\n]{0,20}?(?:rs\\.?|pkr|inr|usd|\\$)\\s*[\\d,]+\\s*(?:per|for each|for every)\\s+(?:task|like|follow)\\b|\\bwe pay\\b[^.!?\\n]{0,15}\\b(?:for each|for every|per)\\s+(?:task|like|follow)\\b"
+        "\\b(?:pay|paid|get paid|earn)\\b[^!?\\n]{0,20}?(?:rs\\.?|pkr|inr|usd|\\$)\\s*[\\d,]+\\s*(?:per|for each|for every)\\s+(?:task|like|follow)\\b|\\bwe pay\\b[^.!?\\n]{0,15}\\b(?:for each|for every|per)\\s+(?:task|like|follow)\\b",
+        "\\b(?:invest|deposit)\\b[^.!?\\n]{0,15}(?:rs\\.?|pkr|inr|usd|\\$)\\s*[\\d,]+[^.!?\\n]{0,40}\\b(?:receive|get|earn|return)\\b[^.!?\\n]{0,15}(?:rs\\.?|pkr|inr|usd|\\$)\\s*[\\d,]+[^.!?\\n]{0,25}\\bin\\s+\\d+\\s+(?:days?|hours?|weeks?)\\b",
+        "\\b100\\s*(?:%|percent)\\s*(?:safe|risk[- ]?free)\\b"
       ]
     },
     {
@@ -220,7 +222,8 @@
       "weight": 2,
       "explanation": "Fake charge alerts give a phone number so that you call the scammer, who then asks for card details or remote access.",
       "patterns": [
-        "\\bcall\\b[^.!?\\n]{0,15}(?:\\+?\\d[\\d() -]{6,}|(?:this|the following) number)[^.!?\\n]{0,20}\\bto (?:cancel|dispute|stop|reverse)\\b"
+        "\\bcall\\b[^.!?\\n]{0,15}(?:\\+?\\d[\\d() -]{6,}|(?:this|the following) number)[^.!?\\n]{0,20}\\bto (?:cancel|dispute|stop|reverse)\\b",
+        "\\b(?:order|purchase|payment|charge|transaction)\\b[^\\n]{0,80}\\b(?:was not you|wasn't you|not you|did not (?:make|place|authori[sz]e)|didn't (?:make|place|authori[sz]e))\\b[^.!?\\n]{0,30}\\bcall\\b[^.!?\\n]{0,15}\\+?\\d[\\d() -]{6,}"
       ]
     },
     {
@@ -231,6 +234,25 @@
       "explanation": "A common payment scam: the 'mistaken' money is fake or will be reversed, and what you send back is yours. Check your balance in the official app; a real mistake is reversed by the bank or wallet.",
       "patterns": [
         "\\b(?:sent|transferred)\\b[^\\n]{0,30}?(?:\\brs\\.?|\\bpkr\\b|\\binr\\b|\\brupees\\b|\\bmoney\\b|\\bamount\\b|[$£€₹])[^\\n]{0,60}?\\bby mistake\\b[^\\n]{0,60}?\\b(?:send|return|transfer)\\b[^.!?\\n]{0,20}\\bback\\b"
+      ]
+    },
+    {
+      "id": "seed-phrase",
+      "title": "Asks for your wallet's recovery phrase or private key",
+      "weight": 3,
+      "skip_if_negated": true,
+      "explanation": "Whoever has your seed or recovery phrase, or your private key, can empty the wallet. No exchange, wallet maker or support team ever needs it.",
+      "patterns": [
+        "\\b(?:send|share|enter|submit|provide|confirm|verify|give|type|paste|reply with)\\b[^.!?\\n]{0,30}\\b(?:seed phrase|seed words?|recovery phrase|secret phrase|mnemonic|private key|secret recovery)\\b"
+      ]
+    },
+    {
+      "id": "recruiter-chat-app",
+      "title": "Unrequested job offer that moves to WhatsApp or Telegram",
+      "weight": 2,
+      "explanation": "Job scams start with an offer you never applied for and move the conversation to a chat app, where the work turns into paying a fee or doing paid tasks. Check the company on its own website.",
+      "patterns": [
+        "\\b(?:reviewed|received|saw|found|shortlisted|selected)\\b[^.!?\\n]{0,30}\\byour (?:cv|resume|profile)\\b[^\\n]{0,140}\\b(?:whatsapp|telegram)\\b"
       ]
     }
   ],

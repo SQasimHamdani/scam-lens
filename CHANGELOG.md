@@ -6,6 +6,16 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.4.4] - 2026-12-25
+### Added
+- `seed-phrase`: asking you to enter, share or confirm a wallet seed or recovery phrase, or a private key (a fake "Binance support" message was rated clean). "Never share your seed phrase" stays quiet.
+- `recruiter-chat-app`: "we reviewed your CV ... contact our manager on WhatsApp/Telegram" job offers you never applied for.
+- `too-good`: "deposit Rs 50000 and receive Rs 150000 in 7 days" and "100% safe / risk-free".
+- `callback-charge`: fake order or payment alerts that say "if this was not you, call <number>".
+
+### Notes
+- Ordinary messages stay quiet: fixed deposits, booking deposits, "we reviewed your CV, interview on Monday", "money-back guaranteed", "if this wasn't you, change your password in the app".
+
 ## [0.4.3] - 2026-12-23
 ### Added
 - Paid-task job scams ("get paid Rs 150 per like", "salary Rs 5000 to 20000 per day", "we pay for each task", "daily salary guaranteed") are reported by the `too-good` rule.
