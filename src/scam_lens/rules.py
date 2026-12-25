@@ -21,6 +21,8 @@ class Rule:
     patterns: Tuple["re.Pattern[str]", ...]
     skip_if_negated: bool = False
     group: str = ""  # rules sharing a group describe one clue and score once
+    supporting: bool = False  # only counts next to a finding from a rule that is not supporting
+    skip_if_warning: bool = False  # a match inside a sentence that warns about scams is not reported
 
 
 @dataclass(frozen=True)
@@ -59,6 +61,8 @@ def _parse_pack(data: dict, source: str) -> Pack:
                     patterns=patterns,
                     skip_if_negated=bool(raw.get("skip_if_negated", False)),
                     group=str(raw.get("group", "")),
+                    supporting=bool(raw.get("supporting", False)),
+                    skip_if_warning=bool(raw.get("skip_if_warning", False)),
                 )
             )
         brands = [

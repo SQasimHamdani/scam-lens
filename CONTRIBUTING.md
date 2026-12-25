@@ -37,6 +37,10 @@ Rules are JSON objects in a pack file:
 - `patterns`: case-insensitive regular expressions (remember to escape backslashes in JSON).
 - `skip_if_negated`: set to `true` if the phrase also appears in genuine warnings
   (for example "do **not** share your OTP").
+- `skip_if_warning`: set to `true` if the phrase also appears in warnings about fakes
+  ("**Beware** of fake calls about lucky draws"). Only the same sentence, before the match, counts.
+- `supporting`: set to `true` for a weak signal that means nothing alone, such as `urgency`
+  ("Urgent: meeting at 3pm"). It is reported only next to a finding from a rule that is not supporting.
 - Keep patterns specific. A rule that fires on ordinary messages does more harm than a missed scam.
 
 ## Pull request checklist

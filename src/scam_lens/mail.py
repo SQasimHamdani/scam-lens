@@ -12,7 +12,7 @@ from email.header import decode_header
 from html.parser import HTMLParser
 from typing import List, Optional, Sequence, Tuple
 
-from .analyzer import Finding, Report, _snippet, _uses_brand, _verdict_for, analyze
+from .analyzer import Finding, Report, _snippet, _uses_brand, _verdict_for, analyze, without_lone_supporting
 from .rules import Brand, Pack, load_pack
 from .urls import belongs_to, skeleton
 
@@ -186,12 +186,13 @@ def analyze_email(data: bytes, packs: Optional[Sequence[Pack]] = None) -> Report
     if not sender:
         raise ValueError("this does not look like an email: there is no From: header")
 
-    report = analyze(_header(message, "subject") + "\n" + _body(message), packs)
+    report = analyze(_header(message, "subject") + "\n" + _body(message), packs, _hold_supporting=True)
     brands = [b for pack in packs for b in pack.brands]
     seen = {f.rule_id for f in report.findings}
     extra = [f for f in _sender_findings(sender, _header(message, "reply-to"), brands) if f.rule_id not in seen]
     report.findings = sorted(report.findings + list({f.rule_id: f for f in extra}.values()),
                              key=lambda f: (-f.weight, f.rule_id))
+    report.findings = without_lone_supporting(report.findings, packs)
     report.score = sum(f.weight for f in report.findings)
     report.verdict = _verdict_for(report.score)
     return report
