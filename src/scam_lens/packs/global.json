@@ -4,6 +4,7 @@
   "rules": [
     {
       "id": "urgency",
+      "supporting": true,
       "title": "Pressure to act quickly",
       "weight": 1,
       "explanation": "Scammers rush you so you do not stop to think or check. Real organisations rarely demand action within hours.",
@@ -44,6 +45,7 @@
     {
       "id": "prize",
       "group": "prize",
+      "skip_if_warning": true,
       "title": "Claims you have won something",
       "weight": 2,
       "explanation": "Unexpected prizes, lotteries and rewards you never entered are used to lure you into paying a fee or giving details.",
@@ -244,6 +246,17 @@
       "explanation": "Whoever has your seed or recovery phrase, or your private key, can empty the wallet. No exchange, wallet maker or support team ever needs it.",
       "patterns": [
         "\\b(?:send|share|enter|submit|provide|confirm|verify|give|type|paste|reply with)\\b[^.!?\\n]{0,30}\\b(?:seed phrase|seed words?|recovery phrase|secret phrase|mnemonic|private key|secret recovery)\\b"
+      ]
+    },
+    {
+      "id": "family-emergency-money",
+      "group": "family-impersonation",
+      "title": "An emergency story followed by a request to send money",
+      "weight": 2,
+      "explanation": "Accident, arrest and hospital stories are used to make you pay before you can check. Call the person, or another family member, on a number you already have.",
+      "patterns": [
+        "\\b(?:accident|hospital|arrested|kidnapp?ed|in (?:police )?custody|bail)\\b[^\\n]{0,100}?\\b(?:send|transfer|wire|pay)\\b[^.!?\\n]{0,30}?\\b(?:money|rs\\.?\\s*\\d|\\$\\s*\\d|account|cash)\\b",
+        "\\b(?:send|transfer|wire|pay)\\b[^.!?\\n]{0,30}?\\b(?:money|account|cash)\\b[^\\n]{0,60}?\\b(?:accident|hospital|bail|arrested)\\b"
       ]
     },
     {

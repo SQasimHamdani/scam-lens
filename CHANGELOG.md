@@ -6,6 +6,14 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-26
+### Changed
+- Urgency words on their own ("Urgent: team meeting moved to 3pm", "reply immediately", "final notice: library book due") are no longer reported. `urgency` now counts only next to another finding, in text and in email. New rule option `supporting` (see CONTRIBUTING.md).
+- A prize or lucky-draw phrase inside a warning sentence ("Beware of fake calls about lucky draw prizes", "Fraud alert: nobody will call you about a lottery win") is no longer reported. New rule option `skip_if_warning`; the same sentence only, so "Beware of fakes! Our lucky draw is real, you have won" is still reported.
+
+### Added
+- `family-emergency-money` and `pk-family-emergency`: "your child has been in an accident, send money to this account" and its Roman Urdu form. This was only rated suspicious before because of its urgency word.
+
 ## [0.4.4] - 2026-12-25
 ### Added
 - `seed-phrase`: asking you to enter, share or confirm a wallet seed or recovery phrase, or a private key (a fake "Binance support" message was rated clean). "Never share your seed phrase" stays quiet.

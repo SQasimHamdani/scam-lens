@@ -78,6 +78,16 @@
       ]
     },
     {
+      "id": "pk-family-emergency",
+      "group": "family-impersonation",
+      "title": "An emergency story followed by a request to send money",
+      "weight": 2,
+      "explanation": "Accident and hospital stories are used to make you pay before you can check. Call the person, or another family member, on a number you already have.",
+      "patterns": [
+        "\\b(?:accident|hospital|giraftar|police)\\b[^\\n]{0,100}?\\b(?:paise|paisay|raqam|rupay|rupaye)\\b[^.!?\\n]{0,30}?\\b(?:bhej|transfer|jama)\\w*"
+      ]
+    },
+    {
       "id": "pk-new-number",
       "group": "family-impersonation",
       "title": "'My phone is broken, this is my new number' pattern",

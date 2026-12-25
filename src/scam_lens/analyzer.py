@@ -46,6 +46,15 @@ def _negated(text: str, position: int) -> bool:
     return not _NEW_INSTRUCTION.search(text[start + negator.start(): position + 12])
 
 
+_WARNING = re.compile(r"\b(?:beware|be aware|fake|fraud(?:ulent)? alert|scam alert|warning)\b", re.IGNORECASE)
+
+
+def _warned(text: str, position: int) -> bool:
+    """True if the same sentence, before ``position``, warns about fakes ("Beware of fake calls about lucky draws")."""
+    sentence = re.split(r"[.!?\n]", text[:position])[-1]
+    return _WARNING.search(sentence) is not None
+
+
 @dataclass
 class Finding:
     rule_id: str
@@ -127,20 +136,32 @@ def _verdict_for(score: int) -> str:
     return LIKELY_SCAM
 
 
-def _first_hit(pattern: "re.Pattern[str]", text: str, skip_if_negated: bool) -> "Optional[re.Match[str]]":
+def _first_hit(pattern: "re.Pattern[str]", text: str, skip_if_negated: bool,
+               skip_if_warning: bool = False) -> "Optional[re.Match[str]]":
     # A pattern may name its verb, where the forbidding word sits in "OTP kisi ko na batayen".
     verb = "verb" if "verb" in pattern.groupindex else 0
     position = 0
     while True:
         match = pattern.search(text, position)
-        if not match or not (skip_if_negated and _negated(text, match.start(verb))):
+        if not match:
+            return match
+        if skip_if_warning and _warned(text, match.start()):
+            position = match.end()
+            continue
+        if not (skip_if_negated and _negated(text, match.start(verb))):
             return match
         # The excused words may have swallowed a fresh instruction ("do not tell anyone, send your PIN").
         fresh = _NEW_INSTRUCTION.search(text, match.start(), match.end())
         position = fresh.start() if fresh and fresh.start() > match.start() else match.end()
 
 
-def analyze(text: str, packs: Optional[Sequence[Pack]] = None) -> Report:
+def without_lone_supporting(findings: "List[Finding]", packs: Sequence[Pack]) -> "List[Finding]":
+    """Pressure words alone ("Urgent: meeting at 3pm") are ordinary; they only matter next to a real signal."""
+    supporting = {rule.id for pack in packs for rule in pack.rules if rule.supporting}
+    return [] if findings and all(f.rule_id in supporting for f in findings) else findings
+
+
+def analyze(text: str, packs: Optional[Sequence[Pack]] = None, _hold_supporting: bool = False) -> Report:
     """Analyse ``text`` against the given packs (default: the bundled ``global`` pack)."""
     if packs is None:
         packs = [load_pack("global")]
@@ -155,7 +176,7 @@ def analyze(text: str, packs: Optional[Sequence[Pack]] = None) -> Report:
             if rule.id in findings:
                 continue
             for pattern in rule.patterns:
-                hit = _first_hit(pattern, text, rule.skip_if_negated)
+                hit = _first_hit(pattern, text, rule.skip_if_negated, rule.skip_if_warning)
                 if hit:
                     if rule.group:
                         # Keep the heavier rule, then the one that matched more text.
@@ -218,6 +239,8 @@ def analyze(text: str, packs: Optional[Sequence[Pack]] = None) -> Report:
                 )
 
     ordered = sorted(findings.values(), key=lambda f: (-f.weight, f.rule_id))
+    if not _hold_supporting:
+        ordered = without_lone_supporting(ordered, packs)
     score = sum(f.weight for f in ordered)
     return Report(
         verdict=_verdict_for(score),
