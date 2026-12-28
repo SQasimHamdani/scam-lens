@@ -6,6 +6,21 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-28
+### Added
+- A caller who says a code was sent to your phone and asks you to "read it out" (or back, or to them) is now reported under `credential-request`.
+- `loan-shaming`: loan-app threats to message your contacts and call you a defaulter.
+- `overpayment`: "you refund me the extra" after a cheque or transfer that is too large.
+- `fee-for-offer`: a fee "to confirm your offer" or "to receive your award" (visa, registration, security, processing fees).
+- `remote-landlord`: a landlord who is abroad and wants an advance or booking amount before you see the home.
+- `pk-disconnect-threat`: Roman Urdu "bijli ka connection aaj raat kat jaye ga ... rabta karen <number>".
+- `pk-authority-case`: a fake FIA, police or NADRA case "against your CNIC" or SIM.
+
+### Changed
+- `callback-charge` also covers subscriptions, renewals and invoices ("if you did not authorize this, call ...").
+- `disconnect-threat` also covers "bill has not been paid ... your meter will be removed".
+- `pk-new-number` also covers a number change followed by a money ask, without the broken-phone story.
+
 ## [0.5.0] - 2026-12-26
 ### Changed
 - Urgency words on their own ("Urgent: team meeting moved to 3pm", "reply immediately", "final notice: library book due") are no longer reported. `urgency` now counts only next to another finding, in text and in email. New rule option `supporting` (see CONTRIBUTING.md).

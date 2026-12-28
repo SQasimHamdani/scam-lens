@@ -39,7 +39,9 @@
       "explanation": "No genuine bank, wallet or service will ask you to send or read out a one-time code, PIN, password card security code or card details.",
       "patterns": [
         "\\b(?:send|share|reply with|reply|enter|provide|confirm|give|tell|forward|read out|submit)\\b[^.!?\\n]{0,30}\\b(?:otp|one[- ]time (?:pass)?(?:code|word)|verification code|security code|pin|password|passcode|cvv|cvc|card number)\\b",
-        "\\b(?:send|share|enter|provide|confirm|give|submit|reply with)\\b[^.!?\\n]{0,25}\\b(?:card|bank account) (?:details|info\\w*|number)\\b"
+        "\\b(?:send|share|enter|provide|confirm|give|submit|reply with)\\b[^.!?\\n]{0,25}\\b(?:card|bank account) (?:details|info\\w*|number)\\b",
+        "\\b(?:sent|texted|received)\\b[^.!?\\n]{0,30}\\b(?:code|otp)\\b[^.!?\\n]{0,30}\\b(?:phone|mobile|number|sms|text|email)\\b[^\\n]{0,40}?\\b(?P<verb>read|tell|give|share|say|forward)(?:(?:\\s+(?:it|that|the (?:code|otp)))?\\s+(?:out|back|aloud|over)\\b|\\s+(?:it|that|the (?:code|otp))\\s+to\\s+(?:me|us|him|her|them|the)\\b|\\s+(?:me|us)\\s+the\\s+(?:code|otp)\\b)",
+        "\\b(?:code|otp)\\b[^.!?\\n]{0,30}\\b(?:sent|texted|received)\\b[^.!?\\n]{0,30}\\b(?:phone|mobile|number|sms|text|email)\\b[^\\n]{0,40}?\\b(?P<verb>read|tell|give|share|say|forward)(?:(?:\\s+(?:it|that|the (?:code|otp)))?\\s+(?:out|back|aloud|over)\\b|\\s+(?:it|that|the (?:code|otp))\\s+to\\s+(?:me|us|him|her|them|the)\\b|\\s+(?:me|us)\\s+the\\s+(?:code|otp)\\b)"
       ]
     },
     {
@@ -111,7 +113,8 @@
       "patterns": [
         "\\b(?:disconnected|cut off|terminated)\\b[^.!?\\n]{0,60}\\b(?:unless|until) (?:you )?(?:pay|settle)\\b",
         "\\b(?:unpaid|overdue)\\b[^.!?\\n]{0,40}\\b(?:disconnect\\w*|cut off|terminat\\w*)\\b",
-        "\\b(?:electricity|power|bijli)\\b[^\\n]{0,60}?\\bdisconnected\\s+tonight\\b[^\\n]{0,160}?\\b(?:call|contact|whatsapp)\\b[^\\n]{0,30}?(?:\\bofficer\\b|\\d[\\d -]{6,}\\d)"
+        "\\b(?:electricity|power|bijli)\\b[^\\n]{0,60}?\\bdisconnected\\s+tonight\\b[^\\n]{0,160}?\\b(?:call|contact|whatsapp)\\b[^\\n]{0,30}?(?:\\bofficer\\b|\\d[\\d -]{6,}\\d)",
+        "\\b(?:not (?:been )?paid|unpaid|overdue|pending)\\b[^\\n]{0,80}\\b(?:meter|connection|supply|line)\\b[^.!?\\n]{0,30}\\b(?:will be|is going to be|shall be)\\s+(?:removed|disconnected|cut|suspended|blocked)\\b"
       ]
     },
     {
@@ -225,7 +228,7 @@
       "explanation": "Fake charge alerts give a phone number so that you call the scammer, who then asks for card details or remote access.",
       "patterns": [
         "\\bcall\\b[^.!?\\n]{0,15}(?:\\+?\\d[\\d() -]{6,}|(?:this|the following) number)[^.!?\\n]{0,20}\\bto (?:cancel|dispute|stop|reverse)\\b",
-        "\\b(?:order|purchase|payment|charge|transaction)\\b[^\\n]{0,80}\\b(?:was not you|wasn't you|not you|did not (?:make|place|authori[sz]e)|didn't (?:make|place|authori[sz]e))\\b[^.!?\\n]{0,30}\\bcall\\b[^.!?\\n]{0,15}\\+?\\d[\\d() -]{6,}"
+        "\\b(?:order|purchase|payment|charge|transaction|subscription|renewal|renewed|invoice|membership)\\b[^\\n]{0,80}\\b(?:was not you|wasn't you|not you|did not (?:make|place|authori[sz]e|subscribe|sign up|order|request)|didn't (?:make|place|authori[sz]e|subscribe|sign up|order|request))\\b[^.!?\\n]{0,30}\\bcall\\b[^.!?\\n]{0,15}\\+?\\d[\\d() -]{6,}"
       ]
     },
     {
@@ -266,6 +269,45 @@
       "explanation": "Job scams start with an offer you never applied for and move the conversation to a chat app, where the work turns into paying a fee or doing paid tasks. Check the company on its own website.",
       "patterns": [
         "\\b(?:reviewed|received|saw|found|shortlisted|selected)\\b[^.!?\\n]{0,30}\\byour (?:cv|resume|profile)\\b[^\\n]{0,140}\\b(?:whatsapp|telegram)\\b"
+      ]
+    },
+    {
+      "id": "loan-shaming",
+      "title": "Threatens to tell your contacts that you owe money",
+      "weight": 3,
+      "explanation": "Loan-app collectors threaten to message your family and friends and call you a defaulter. Genuine lenders do not shame you to your contacts; keep the messages and report the app to the regulator.",
+      "patterns": [
+        "\\b(?:we|our team|our agents?)(?: will|'ll| shall| are going to)\\s+(?:also )?(?:message|call|inform|tell|contact|text|send|share|post|notify)\\b[^.!?\\n]{0,60}\\b(?:contacts|family|friends|relatives|phone ?book)\\b[^.!?\\n]{0,80}\\b(?:defaulter|fraud|cheat|thief|loan|overdue|unpaid|not (?:repaid|paid))\\b",
+        "\\b(?:contacts|family|friends|relatives)\\b[^.!?\\n]{0,40}\\b(?:will be|shall be)\\s+(?:informed|told|messaged|called|notified)\\b[^.!?\\n]{0,60}\\b(?:defaulter|fraud|loan|overdue|unpaid)\\b"
+      ]
+    },
+    {
+      "id": "overpayment",
+      "title": "Overpayment, then a request to send the extra back",
+      "weight": 3,
+      "explanation": "A buyer who 'overpays' by cheque or transfer and asks you to return the difference is a known scam: the original payment later bounces or is reversed and your refund is gone.",
+      "patterns": [
+        "\\byou (?:can |will |should |must |need to |have to |then |may )?(?:please )?(?:refund|return|send back|transfer|wire|forward)\\b[^.!?\\n]{0,15}\\b(?:the )?(?:difference|extra|excess|balance)\\b(?!\\s+(?:item|items|charges?|fees?|products?|cop(?:y|ies)|pairs?|bags?|cost|baggage|luggage))",
+        "\\b(?:cheque|check|draft)\\b[^.!?\\n]{0,80}\\b(?:clears?|cleared|cash(?:ed)?)\\b[^.!?\\n]{0,60}\\b(?:send|transfer|wire|refund|return)\\b[^.!?\\n]{0,30}\\b(?:difference|extra|excess|balance)\\b(?!\\s+(?:item|items|charges?|fees?|products?|cop(?:y|ies)|pairs?|bags?|cost|baggage|luggage))"
+      ]
+    },
+    {
+      "id": "fee-for-offer",
+      "title": "Asks for a fee to confirm a job, award or visa",
+      "weight": 2,
+      "explanation": "Genuine employers, universities and visa offices do not ask you to pay a fee by transfer to 'confirm' an offer you did not apply for. Check the offer with the organisation directly.",
+      "patterns": [
+        "\\b(?:(?:visa|registration|processing|clearance|security|admission|training|medical|verification|joining|file)\\s+){1,2}(?:fee|fees|charges|deposit)\\b[^.!?\\n]{0,60}\\bto (?:confirm|receive|release|claim|secure|guarantee)\\b[^.!?\\n]{0,25}\\b(?:offer|job|selection|appointment|award|scholarship|letter|visa|prize|funds|parcel|loan)\\b"
+      ]
+    },
+    {
+      "id": "remote-landlord",
+      "title": "Landlord who is abroad asks for a deposit before you see the home",
+      "weight": 3,
+      "explanation": "A 'landlord' who is overseas and wants an advance or booking amount before you can view the property is a common rental scam. Pay nothing until you have seen the place and met the owner or their agent.",
+      "patterns": [
+        "\\b(?:i am|i'm|currently|presently)\\s+(?:currently |now )?(?:abroad|overseas|out of (?:the )?country|in (?:dubai|uk|usa|canada))\\b[^.!?\\n]{0,80}\\b(?:send|transfer|pay|deposit)\\b[^.!?\\n]{0,40}\\b(?:deposit|advance|booking|token)\\b",
+        "\\b(?:deposit|advance|booking|token)\\b[^.!?\\n]{0,60}\\b(?:courier|mail|post|send|hand over)\\b[^.!?\\n]{0,25}\\bkeys?\\b"
       ]
     }
   ],

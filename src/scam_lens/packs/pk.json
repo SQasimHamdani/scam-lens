@@ -94,7 +94,28 @@
       "weight": 2,
       "explanation": "Scammers pose as a relative on a new number and then ask for urgent money. Call the person on their old number first.",
       "patterns": [
-        "\\bphone\\b[^.!?\\n]{0,30}?\\b(?:kharab|toot|gum|kho|gir)\\b[^\\n]{0,60}?\\b(?:naya|new|temporary|temp|dusra)\\s+number\\b[^\\n]{0,100}?\\b(?:paise|paisay|rupay|rupaye|raqam|bhej\\w*|transfer|jazzcash|easypaisa|urgent|jaldi|zaroori)\\b|\\b(?:naya|new|temporary|temp)\\s+number\\b[^\\n]{0,60}?\\bphone\\b[^.!?\\n]{0,30}?\\b(?:kharab|toot|gum|kho|gir)\\b[^\\n]{0,100}?\\b(?:paise|paisay|rupay|rupaye|raqam|bhej\\w*|transfer|jazzcash|easypaisa|urgent|jaldi|zaroori)\\b"
+        "\\bphone\\b[^.!?\\n]{0,30}?\\b(?:kharab|toot|gum|kho|gir)\\b[^\\n]{0,60}?\\b(?:naya|new|temporary|temp|dusra)\\s+number\\b[^\\n]{0,100}?\\b(?:paise|paisay|rupay|rupaye|raqam|bhej\\w*|transfer|jazzcash|easypaisa|urgent|jaldi|zaroori)\\b|\\b(?:naya|new|temporary|temp)\\s+number\\b[^\\n]{0,60}?\\bphone\\b[^.!?\\n]{0,30}?\\b(?:kharab|toot|gum|kho|gir)\\b[^\\n]{0,100}?\\b(?:paise|paisay|rupay|rupaye|raqam|bhej\\w*|transfer|jazzcash|easypaisa|urgent|jaldi|zaroori)\\b",
+        "\\bnumber\\b[^.!?\\n]{0,20}\\b(?:change|badal\\w*|band)\\b[^\\n]{0,100}?\\b(?:rs\\.?\\s?\\d|\\d[\\d,]{2,}\\s?(?:rs|rupay|rupaye|rupees)|jazzcash|easypaisa|paise|paisay|raqam)|\\b(?:naya|new)\\s+number\\b[^\\n]{0,100}?\\b(?:rs\\.?\\s?\\d|jazzcash|easypaisa|paise|paisay|raqam)"
+      ]
+    },
+    {
+      "id": "pk-disconnect-threat",
+      "group": "account-threat",
+      "title": "Says your bijli, gas or water connection will be cut tonight",
+      "weight": 2,
+      "explanation": "Fake utility messages threaten a cut tonight and give a number to call. Check your bill on the company's own app, website or helpline.",
+      "patterns": [
+        "\\b(?:bijli|gas|pani|connection|meter)\\b[^.!?\\n]{0,40}\\b(?:kat|band|disconnect|hata)\\w*\\b[^\\n]{0,100}?\\b(?:rabta|raabta|call|contact|whatsapp)\\b[^\\n]{0,40}?\\d[\\d -]{6,}\\d"
+      ]
+    },
+    {
+      "id": "pk-authority-case",
+      "title": "A police or FIA case 'against your CNIC' or SIM",
+      "weight": 2,
+      "explanation": "Fake officers say a case is registered against your CNIC or SIM and ask you to pay to settle it. The FIA, police and courts do not do this by text or call; hang up and contact the office yourself.",
+      "patterns": [
+        "\\b(?:fia|nccia|cyber ?crime|nadra|fbr|police|pta)\\b[^\\n]{0,120}?\\b(?:case|fir|complaint|notice)\\b[^.!?\\n]{0,50}?\\b(?:against|on|under) your (?:cnic|nic|number|sim|name)\\b",
+        "\\b(?:case|fir)\\b[^.!?\\n]{0,30}\\b(?:registered|filed|lodged)\\b[^.!?\\n]{0,20}\\bagainst your (?:cnic|nic|sim)\\b"
       ]
     }
   ],
