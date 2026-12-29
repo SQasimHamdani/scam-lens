@@ -1,0 +1,50 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f6f7f9; --card: #ffffff; --text: #1b1f24; --muted: #57606a; --line: #d0d7de;
+  --accent: #0b5cad; --accent-text: #ffffff;
+  --high: #a4131b; --high-bg: #fdecee; --mid: #8a4b00; --mid-bg: #fff3df; --none: #1f4e79; --none-bg: #e8f1fa;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1318; --card: #171c22; --text: #e8ecf0; --muted: #a2adb8; --line: #333c46;
+    --accent: #5aa9ff; --accent-text: #0a1117;
+    --high: #ff9aa0; --high-bg: #3a1a1d; --mid: #ffc470; --mid-bg: #382a12; --none: #9ccaf5; --none-bg: #172736;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 1rem/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 46rem; margin: 0 auto; padding: 1.25rem 1rem 3rem; }
+h1 { font-size: 1.9rem; line-height: 1.2; margin: 0.5rem 0; }
+h2 { font-size: 1.25rem; margin-top: 2rem; }
+h3 { font-size: 1.05rem; margin-bottom: 0.25rem; }
+.lead { font-size: 1.1rem; color: var(--muted); }
+.privacy { background: var(--none-bg); color: var(--none); border-radius: 0.5rem; padding: 0.7rem 0.9rem; }
+label { display: block; font-weight: 600; margin: 1.2rem 0 0.35rem; }
+label.inline { display: inline; margin: 0; font-weight: 400; color: var(--muted); }
+textarea { width: 100%; font: inherit; padding: 0.75rem; border: 1px solid var(--line); border-radius: 0.5rem; background: var(--card); color: var(--text); resize: vertical; }
+textarea:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.row { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin-top: 0.7rem; }
+button, select { font: inherit; padding: 0.6rem 1rem; border-radius: 0.5rem; border: 1px solid var(--line); background: var(--card); color: var(--text); cursor: pointer; min-height: 2.75rem; }
+button.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); font-weight: 600; }
+fieldset { border: 1px solid var(--line); border-radius: 0.5rem; margin: 1rem 0 0; padding: 0.4rem 0.9rem 0.7rem; }
+legend { padding: 0 0.3rem; color: var(--muted); }
+fieldset label { display: flex; gap: 0.5rem; align-items: flex-start; font-weight: 400; margin: 0.35rem 0 0; }
+fieldset input { margin-top: 0.35rem; width: 1.1rem; height: 1.1rem; }
+.verdict { border-radius: 0.6rem; padding: 1rem 1.1rem; margin-top: 1.5rem; border-left: 0.5rem solid; }
+.verdict h2 { margin: 0 0 0.25rem; font-size: 1.5rem; }
+.verdict p { margin: 0; }
+.verdict.LIKELY_SCAM { background: var(--high-bg); color: var(--high); border-color: var(--high); }
+.verdict.SUSPICIOUS { background: var(--mid-bg); color: var(--mid); border-color: var(--mid); }
+.verdict.NO_KNOWN_RED_FLAGS { background: var(--none-bg); color: var(--none); border-color: var(--none); }
+.finding { background: var(--card); border: 1px solid var(--line); border-radius: 0.6rem; padding: 0.8rem 1rem; margin-top: 0.8rem; }
+.finding h3 { margin: 0 0 0.3rem; }
+.badge { display: inline-block; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; padding: 0.1rem 0.5rem; border-radius: 1rem; margin-right: 0.4rem; border: 1px solid currentColor; }
+.badge.high { color: var(--high); } .badge.medium { color: var(--mid); } .badge.low { color: var(--muted); }
+.saw { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.92rem; background: var(--bg); padding: 0.35rem 0.5rem; border-radius: 0.35rem; overflow-wrap: anywhere; margin: 0.35rem 0; }
+.finding p { margin: 0.35rem 0 0; }
+.note, .disclaimer { color: var(--muted); font-size: 0.95rem; }
+#links { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; border-top: 1px solid var(--line); padding-top: 1rem; color: var(--muted); font-size: 0.95rem; }
+a { color: var(--accent); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: no-preference) { button { transition: filter 0.15s; } button:hover { filter: brightness(1.08); } }

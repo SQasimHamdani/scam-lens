@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Paste a suspicious SMS, WhatsApp or email text and see which scam red flags it has. Runs on your device; nothing is uploaded.">
+<title>scam-lens: is this message a scam? Check it privately</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Is this message a scam?</h1>
+    <p class="lead">Paste a suspicious SMS, WhatsApp message or email text. scam-lens explains the red flags it finds, in plain words.</p>
+    <p class="privacy"><strong>Private by design.</strong> The message is checked on this device. Nothing is uploaded, saved or sent anywhere, and this page is not allowed to make network requests.</p>
+  </header>
+
+  <section aria-labelledby="check-heading">
+    <h2 id="check-heading" class="visually-hidden">Check a message</h2>
+    <label for="message">Message to check</label>
+    <textarea id="message" rows="7" spellcheck="false" autocomplete="off" placeholder="Paste the message here (English or Roman Urdu)"></textarea>
+    <div class="row">
+      <button id="check" type="button" class="primary">Check message</button>
+      <button id="clear" type="button">Clear</button>
+      <label class="inline" for="example">Or try an example</label>
+      <select id="example">
+        <option value="">Choose&hellip;</option>
+      </select>
+    </div>
+    <fieldset id="packs">
+      <legend>Rules to use</legend>
+    </fieldset>
+  </section>
+
+  <section id="result" aria-live="polite" aria-labelledby="result-heading" hidden>
+    <h2 id="result-heading" class="visually-hidden">Result</h2>
+    <div id="verdict" class="verdict"></div>
+    <div id="findings"></div>
+    <div id="links-box" hidden>
+      <h3>Links in this message</h3>
+      <p class="note">Shown as plain text on purpose. Do not open them.</p>
+      <ul id="links"></ul>
+    </div>
+    <p id="disclaimer" class="disclaimer"></p>
+    <button id="copy" type="button">Copy this report</button>
+    <span id="copied" class="note" role="status"></span>
+  </section>
+
+  <section aria-labelledby="safe-heading">
+    <h2 id="safe-heading">If you are unsure</h2>
+    <ul>
+      <li>Do not click links, call numbers or reply to the message.</li>
+      <li>Never share an OTP, PIN, password or card number. No real bank, wallet or courier asks for them.</li>
+      <li>Contact the organisation using a phone number or website you already trust, never the ones in the message.</li>
+      <li>Talk to someone you trust before sending money, especially if you are told to hurry or keep it secret.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>scam-lens only looks for known patterns. &ldquo;No known red flags&rdquo; never means a message is genuine. It is free, open source (MIT) and works without any account.
+    <a href="https://github.com/SQasimHamdani/scam-lens" rel="noopener noreferrer">Source code</a> &middot;
+    <a href="https://github.com/SQasimHamdani/scam-lens/issues/new" rel="noopener noreferrer">Report a scam it missed or a false alarm</a> (leave out names and numbers).</p>
+  </footer>
+</main>
+<script src="packs.js"></script>
+<script src="scamlens.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -43,6 +43,14 @@ Rules are JSON objects in a pack file:
   ("Urgent: meeting at 3pm"). It is reported only next to a finding from a rule that is not supporting.
 - Keep patterns specific. A rule that fires on ordinary messages does more harm than a missed scam.
 
+## The web page
+
+`site/` is the in-browser checker. `site/packs.js` is generated from the JSON rule packs: after you
+change a rule, run `python tools/build_site.py` (a test fails if you forget). If you change how the
+Python engine works (not just the rules), make the same change in `site/scamlens.js`;
+`tests/test_web_parity.py` runs both engines over every message in the tests and fails on any
+difference. It needs Node.js and is skipped without it.
+
 ## Pull request checklist
 - [ ] Add or update tests in `tests/` (include a genuine message that must **not** be flagged).
 - [ ] `pytest` passes.
