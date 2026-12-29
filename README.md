@@ -9,6 +9,13 @@ message or email and get a list of the specific red flags it contains, such as p
 requests for a code or password, look-alike links and fake delivery fees. It runs entirely on
 your own computer. Your messages are never sent anywhere.
 
+## Try it in your browser (nothing to install)
+
+**https://sqasimhamdani.github.io/scam-lens/** : paste a message and see the red flags. The page runs the
+same rules as this tool, on your own device. The message is not uploaded or saved, and the page is not
+allowed to make network requests. It works on a phone. (The source is in [`site/`](site); a test checks
+that it gives the same answers as the Python version on over a thousand messages.)
+
 ## See it in action
 
 **A typical scam text**: pressure, a code request and a hidden link, each explained:

@@ -6,6 +6,12 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-30
+### Added
+- A private web checker in `site/`, published on GitHub Pages: paste a message in the browser and see the red flags, with the exact words that triggered them. It runs on the visitor's device, makes no network request (a Content-Security-Policy forbids it), shows links as plain text, and works on a phone, in the dark and with a keyboard or screen reader.
+- `site/scamlens.js`, a port of the analysis engine (rule packs, negation, groups, `supporting` and `skip_if_warning`, link and look-alike-domain checks). `tests/test_web_parity.py` runs it and the Python engine over every message string in the test-suite plus emoji, upper-case and trailing-newline variants (1,688 cases) and requires identical verdicts, scores, findings, evidence and links.
+- `tools/build_site.py` writes `site/packs.js` from the JSON packs; a test fails if it is out of date.
+
 ## [0.5.1] - 2026-12-28
 ### Added
 - A caller who says a code was sent to your phone and asks you to "read it out" (or back, or to them) is now reported under `credential-request`.
