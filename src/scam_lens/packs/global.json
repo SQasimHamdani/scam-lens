@@ -52,7 +52,7 @@
       "weight": 2,
       "explanation": "Unexpected prizes, lotteries and rewards you never entered are used to lure you into paying a fee or giving details.",
       "patterns": [
-        "\\byou(?:'ve| have)? (?:been selected|won)\\b",
+        "\\byou(?:'ve| have)? (?:been selected|won)\\b(?!\\s+(?:the |this |that |an? )?(?:auction|bid|match|game|race|argument|round|case|toss|vote|election|bet)\\b)",
         "\\b(?:lottery|lucky draw|sweepstakes?)\\b(?![^.!?\\n]{0,40}\\b(?:will be announced|results?|terms|rules)\\b)",
         "\\bclaim your (?:reward|prize|gift|bonus|refund)\\b",
         "\\bcongratulations\\b[^.!?\\n]{0,60}\\b(?:won|winner|selected|prize)\\b"
@@ -219,7 +219,8 @@
       "patterns": [
         "\\b(?:fix|remove|clean|repair)\\b[^.!?\\n]{0,25}\\b(?:virus|malware)\\b[^.!?\\n]{0,25}\\b(?:on|in) your\\b",
         "\\byour (?:computer|pc|laptop|phone|device)\\b[^.!?\\n]{0,30}\\b(?:is|has been|was) (?:infected|hacked|compromised)\\b"
-      ]
+      ],
+      "group": "tech-support"
     },
     {
       "id": "callback-charge",
@@ -229,7 +230,8 @@
       "patterns": [
         "\\bcall\\b[^.!?\\n]{0,15}(?:\\+?\\d[\\d() -]{6,}|(?:this|the following) number)[^.!?\\n]{0,20}\\bto (?:cancel|dispute|stop|reverse)\\b",
         "\\b(?:order|purchase|payment|charge|transaction|subscription|renewal|renewed|invoice|membership)\\b[^\\n]{0,80}\\b(?:was not you|wasn't you|not you|did not (?:make|place|authori[sz]e|subscribe|sign up|order|request)|didn't (?:make|place|authori[sz]e|subscribe|sign up|order|request))\\b[^.!?\\n]{0,30}\\bcall\\b[^.!?\\n]{0,15}\\+?\\d[\\d() -]{6,}"
-      ]
+      ],
+      "group": "callback-charge"
     },
     {
       "id": "wrong-transfer",
@@ -258,7 +260,7 @@
       "weight": 2,
       "explanation": "Accident, arrest and hospital stories are used to make you pay before you can check. Call the person, or another family member, on a number you already have.",
       "patterns": [
-        "\\b(?:accident|hospital|arrested|kidnapp?ed|in (?:police )?custody|bail)\\b[^\\n]{0,100}?\\b(?:send|transfer|wire|pay)\\b[^.!?\\n]{0,30}?\\b(?:money|rs\\.?\\s*\\d|\\$\\s*\\d|account|cash)\\b",
+        "\\b(?:accident|hospital|arrested|jail|prison|kidnapp?ed|in (?:police )?custody|bail)\\b[^\\n]{0,100}?\\b(?:send|transfer|wire|pay)\\b[^.!?\\n]{0,30}?(?:\\b(?:money|account|cash|rs\\.?\\s*\\d)\\b|\\$\\s*\\d)",
         "\\b(?:send|transfer|wire|pay)\\b[^.!?\\n]{0,30}?\\b(?:money|account|cash)\\b[^\\n]{0,60}?\\b(?:accident|hospital|bail|arrested)\\b"
       ]
     },
@@ -297,7 +299,8 @@
       "weight": 2,
       "explanation": "Genuine employers, universities and visa offices do not ask you to pay a fee by transfer to 'confirm' an offer you did not apply for. Check the offer with the organisation directly.",
       "patterns": [
-        "\\b(?:(?:visa|registration|processing|clearance|security|admission|training|medical|verification|joining|file)\\s+){1,2}(?:fee|fees|charges|deposit)\\b[^.!?\\n]{0,60}\\bto (?:confirm|receive|release|claim|secure|guarantee)\\b[^.!?\\n]{0,25}\\b(?:offer|job|selection|appointment|award|scholarship|letter|visa|prize|funds|parcel|loan)\\b"
+        "\\b(?:(?:visa|registration|processing|clearance|security|admission|training|medical|verification|joining|file)\\s+){1,2}(?:fee|fees|charges|deposit)\\b[^.!?\\n]{0,60}\\bto (?:confirm|receive|release|claim|secure|guarantee)\\b[^.!?\\n]{0,25}\\b(?:offer|job|selection|appointment|award|scholarship|letter|visa|prize|funds|parcel|loan)\\b",
+        "\\bpay\\b[^.!?\\n]{0,15}(?:rs\\.?|pkr|inr|usd|\\$|£|€)\\s*\\d[\\d,]*[^.!?\\n]{0,15}\\bfor\\b[^.!?\\n]{0,25}\\b(?:training|kit|id card|uniform|registration|joining|starter|security deposit)\\b[^.!?\\n]{0,30}\\b(?:first|before (?:you )?(?:start|begin|join)|to (?:start|begin|join|confirm))\\b"
       ]
     },
     {
@@ -308,6 +311,125 @@
       "patterns": [
         "\\b(?:i am|i'm|currently|presently)\\s+(?:currently |now )?(?:abroad|overseas|out of (?:the )?country|in (?:dubai|uk|usa|canada))\\b[^.!?\\n]{0,80}\\b(?:send|transfer|pay|deposit)\\b[^.!?\\n]{0,40}\\b(?:deposit|advance|booking|token)\\b",
         "\\b(?:deposit|advance|booking|token)\\b[^.!?\\n]{0,60}\\b(?:courier|mail|post|send|hand over)\\b[^.!?\\n]{0,25}\\bkeys?\\b"
+      ]
+    },
+    {
+      "id": "investment-lure",
+      "title": "Pitches an investment that pays steadily or is guaranteed",
+      "weight": 3,
+      "explanation": "Messages that promise steady profit, guaranteed returns or 'VIP signals' for a deposit are the opening of an investment scam. The first small payout is bait; the money you put in later cannot be withdrawn.",
+      "patterns": [
+        "\\b(?:put in|invest|deposit)\\b[^.!?\\n]{0,15}(?:rs\\.?|pkr|inr|usd|\\$|£|€)\\s*\\d[\\d,]*[^.!?\\n]{0,40}\\b(?:get|receive|earn|return)\\b[^.!?\\n]{0,15}(?:rs\\.?|pkr|inr|usd|\\$|£|€)\\s*\\d[\\d,]*[^.!?\\n]{0,25}\\bin\\s+\\d+\\s+(?:days?|hours?|weeks?)\\b",
+        "\\b(?:start|begin) with (?:just |only |as little as )?(?:rs\\.?|pkr|inr|usd|\\$|£|€)\\s*\\d[\\d,]*\\b[^\\n]{0,100}\\b(?:withdraw|guide you|show you|help you|i will|i can|i'll)\\b",
+        "\\b(?:platform|trading|signals?|analyst|profits?|invest\\w*)\\b[^\\n]{0,150}\\b(?:start|begin) with (?:just |only |as little as )?(?:rs\\.?|pkr|inr|usd|\\$|£|€)\\s*\\d[\\d,]*",
+        "\\b(?:deposit|pay|send|invest)\\b[^.!?\\n]{0,25}(?:rs\\.?|pkr|inr|usd|\\$|£|€)\\s*\\d[\\d,]*[^.!?\\n]{0,30}\\b(?:vip|premium|private)\\s+(?:signals?|tips|group|channel|membership)\\b|\\b(?:vip|premium)\\s+(?:signals?|tips)\\b[^.!?\\n]{0,40}\\b(?:deposit|pay|send)\\b",
+        "\\broz\\s+\\d[\\d,]*\\s+(?:kamaye?|nikal\\w*)\\b|\\bpehle\\s+(?:rs\\.?\\s*)?\\d[\\d,]*\\s+(?:laga\\w*|invest\\w*|jama)\\b"
+      ]
+    },
+    {
+      "id": "investment-coaching",
+      "title": "A stranger says they make good money trading and offers to show you",
+      "weight": 2,
+      "explanation": "Friendly strangers who say they profit from crypto or trading and offer to teach you are the start of a long investment scam. Do not follow them to a trading site or app.",
+      "patterns": [
+        "\\bi (?:make|made|earn|earned|have been making|am making)\\b[^.!?\\n]{0,30}\\b(?:good money|profits?|\\$\\s*\\d)\\b[^\\n]{0,60}\\b(?:trading|crypto|forex|stocks?|investing|platform)\\b[^\\n]{0,100}\\b(?:show you|teach you|guide you|help you (?:start|get started|earn|make)|get you started)\\b"
+      ]
+    },
+    {
+      "id": "wrong-number-opener",
+      "title": "'Sorry, wrong number' opener",
+      "weight": 1,
+      "supporting": true,
+      "explanation": "A 'wrong number' text that turns into friendly chat is a common way for scammers to start talking to you before an investment or romance pitch.",
+      "patterns": [
+        "\\bwrong number\\b"
+      ]
+    },
+    {
+      "id": "romance-money",
+      "title": "Declares love, then needs money so you can meet",
+      "weight": 3,
+      "skip_if_warning": true,
+      "explanation": "People who fall for you quickly and then need money for leave papers, tickets, customs or a visa so that you can meet are running a romance scam. Do not send money to someone you have not met.",
+      "patterns": [
+        "\\b(?:fallen for you|falling for you|fell for you|soul ?mate|can'?t stop thinking about you|i love you so much)\\b[^\\n]{0,200}\\b(?:i )?(?:need|send|help)\\b[^.!?\\n]{0,25}(?:rs\\.?|pkr|inr|usd|\\$|£|€)\\s*\\d[\\d,]*[^.!?\\n]{0,60}\\b(?:so (?:that )?we can|to (?:meet|come|visit|fly)|leave|ticket|visa|customs|clearance|papers|flight|travel)\\b",
+        "\\bneed\\b[^.!?\\n]{0,25}(?:rs\\.?|pkr|inr|usd|\\$|£|€)\\s*\\d[\\d,]*[^.!?\\n]{0,60}\\b(?:so (?:that )?we can (?:finally )?meet|to (?:come|fly|visit) (?:to )?(?:you|see you))\\b[^\\n]{0,200}\\b(?:fallen for you|falling for you|fell for you|soul ?mate|can'?t stop thinking about you|i love you so much)\\b"
+      ]
+    },
+    {
+      "id": "boss-gift-cards",
+      "group": "payment-demand",
+      "title": "A 'boss' who cannot talk asks you to buy gift cards and send the codes",
+      "weight": 3,
+      "skip_if_negated": true,
+      "explanation": "Messages from a 'CEO' or 'manager' who is in a meeting and wants gift cards bought for them are impersonation scams. Check with the person on a number you already have.",
+      "patterns": [
+        "\\b(?:buy|purchase|get)\\b[^.!?\\n]{0,40}\\bgift ?cards?\\b[^\\n]{0,100}\\b(?:send|share|text|email)\\b[^.!?\\n]{0,25}\\b(?:photos?|pictures?|pics?|screenshots?|codes?|numbers?|pins?)\\b",
+        "\\b(?:in a meeting|cannot talk|can'?t talk)\\b[^\\n]{0,100}\\bgift ?cards?\\b"
+      ]
+    },
+    {
+      "id": "relative-in-trouble",
+      "group": "family-impersonation",
+      "title": "A relative in trouble who needs money sent",
+      "weight": 3,
+      "skip_if_negated": true,
+      "explanation": "'Grandma, it is me, I am in jail' and similar stories are used to make you send money before you can check. Call the relative, or another family member, on a number you already have.",
+      "patterns": [
+        "\\b(?:grandson|granddaughter|grandchild|grandma|grandpa|grandmother|grandfather|nephew|niece)\\b[^\\n]{0,200}\\b(?:arrested|jail|prison|accident|crash|hospital|bail|custody|police)\\b[^\\n]{0,200}\\b(?:send|wire|transfer|pay)\\b[^.!?\\n]{0,30}(?:rs\\.?|pkr|inr|usd|\\$|£|€)\\s*\\d[\\d,]*"
+      ]
+    },
+    {
+      "id": "fake-virus-alert",
+      "group": "tech-support",
+      "title": "A virus alert with a support number to call",
+      "weight": 3,
+      "explanation": "Pop-ups and texts that say your device has viruses and tell you to call 'Microsoft' or 'Apple' support are scams. The caller asks for remote access or payment.",
+      "patterns": [
+        "\\b[1-9]\\d*\\s+(?:viruses|trojans?|malware (?:threats|infections))\\b[^\\n]{0,80}\\b(?:call|contact|dial)\\b",
+        "\\b(?:call|contact|dial)\\b[^.!?\\n]{0,40}\\b(?:microsoft|apple|windows|norton|mcafee|geek squad)\\b[^.!?\\n]{0,25}\\b(?:support|helpline|technician|helpdesk|help desk|tech)\\b[^\\n]{0,80}\\bdo not (?:turn off|shut down|switch off|restart|close)\\b"
+      ]
+    },
+    {
+      "id": "press-to-cancel",
+      "group": "callback-charge",
+      "title": "Asks you to press a key to cancel a payment you did not make",
+      "weight": 3,
+      "explanation": "Fake order and payment alerts tell you to press a number or call to cancel. Pressing connects you to the scammer. Check your account in the official app instead.",
+      "patterns": [
+        "\\b(?:payment|order|purchase|charge|transaction|subscription)\\b[^\\n]{0,100}\\b(?:not you|wasn't you|did not (?:make|place|authori[sz]e)|didn't (?:make|place|authori[sz]e)|unauthori[sz]ed)\\b[^.!?\\n]{0,30}\\b(?:press|dial)\\s*(?:\\d|one|zero|nine)\\b"
+      ]
+    },
+    {
+      "id": "is-this-you-lure",
+      "title": "'Is this you in this video?' with a link",
+      "weight": 2,
+      "explanation": "A message asking if you are in a video or photo, with a link, is bait to get you to open a fake page and enter your login or install something.",
+      "patterns": [
+        "\\bis (?:this|that) you\\b[^\\n]{0,60}\\b(?:video|photo|pic|picture|clip|post|image)\\b[^\\n]{0,80}(?:https?://|www\\.|\\b[a-z0-9-]+\\.[a-z]{2,}/)"
+      ]
+    },
+    {
+      "id": "prize-fee",
+      "group": "prize",
+      "title": "A prize that needs a fee first",
+      "weight": 3,
+      "skip_if_warning": true,
+      "explanation": "Real draws and lotteries do not ask winners to pay a registration, delivery or processing fee to receive a prize.",
+      "patterns": [
+        "\\b(?:lucky draw|lottery|draw|prize|jackpot|inam|inaam|winner|sweepstakes?)\\b[^\\n]{0,200}\\b(?:pay|send|deposit|transfer)\\b[^.!?\\n]{0,15}(?:rs\\.?|pkr|inr|usd|\\$|£|€)\\s*\\d[\\d,]*[^.!?\\n]{0,50}\\b(?:registration|processing|delivery|tax|fee|to (?:receive|claim|get|collect|release|unlock))\\b"
+      ]
+    },
+    {
+      "id": "new-number-money",
+      "group": "family-impersonation",
+      "title": "A 'new number' message that asks you to pay for them",
+      "weight": 3,
+      "skip_if_warning": true,
+      "explanation": "A message from a 'friend or relative' on a new number who wants you to pay a bill, with a promise to pay you back, is a common impersonation scam. Call the person on their old number first.",
+      "patterns": [
+        "\\b(?:new|temporary|temp|different) number\\b[^\\n]{0,120}\\b(?:can|could|would) you\\b[^.!?\\n]{0,15}\\b(?:pay|send|transfer|lend|loan)\\b[^\\n]{0,60}\\b(?:my|me)\\b",
+        "\\b(?:new|temporary|temp|different) number\\b[^\\n]{0,150}\\b(?:pay you back|send you the money|return it|repay)\\b"
       ]
     }
   ],

@@ -6,6 +6,29 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-31
+A second probe of 20 made-up scams and 15 genuine look-alikes: 8 scams got no flags and 8 only SUSPICIOUS; all 20 now reach LIKELY SCAM and the 15 genuine messages stay quiet. The web checker gets the same rules (`site/packs.js` rebuilt, the parity test covers the new messages).
+### Added
+- `investment-lure`: "put in Rs 100,000 and get Rs 150,000 back in 15 days", "start with just $250 ... I will guide you", "deposit to get VIP signals", Roman Urdu "roz 3000 kamaye" / "pehle Rs 1000 laga kar dekho".
+- `investment-coaching` and `wrong-number-opener` (a weak signal on its own): a stranger who "makes good money on crypto" and offers to show you, after a "sorry, wrong number".
+- `romance-money`: "I have fallen for you ... I need $400 for my leave papers so we can meet".
+- `boss-gift-cards`: a "CEO in a meeting" who wants gift cards bought and the codes sent.
+- `relative-in-trouble`: "I am your grandson, I am in jail ... send $2,000 for bail".
+- `fake-virus-alert`: "infected with 5 viruses, call Microsoft support" or "do not turn off your computer".
+- `press-to-cancel`: "if this was not you press 1 to cancel the order".
+- `is-this-you-lure`: "Is this you in this video?" with a link.
+- `prize-fee`: a lucky draw or prize that needs a registration or delivery fee first.
+- `new-number-money`: "this is my new number, can you pay my bill, I will pay you back".
+- `pk-fake-challan`: a "pending e-challan" to pay at a link within hours.
+### Changed
+- `family-emergency-money` never matched "send $2,000" (no word boundary between a space and `$`); fixed, and "jail" and "prison" added.
+- `prize` no longer fires on "you won the auction" (or bid, match, game, vote ...).
+- `fee-for-offer` also covers "pay Rs 2,500 for the training kit and ID card first".
+- `pk-relief-payment` also covers "eligible for ... aid. Send your CNIC", and the spellings Kafalat and Kifalat.
+- `tech-support` and `callback-charge` are now groups, so their heavier new rules replace them instead of adding to the score.
+### Known
+- A gift card mentioned in an innocent message ("I bought you a gift card for your birthday") still raises a SUSPICIOUS `unusual-payment`; left for a separate change.
+
 ## [0.6.0] - 2026-12-30
 ### Added
 - A private web checker in `site/`, published on GitHub Pages: paste a message in the browser and see the red flags, with the exact words that triggered them. It runs on the visitor's device, makes no network request (a Content-Security-Policy forbids it), shows links as plain text, and works on a phone, in the dark and with a keyboard or screen reader.

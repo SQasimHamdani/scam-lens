@@ -42,7 +42,9 @@ def test_a_genuine_warning_is_not_flagged(text):
     ("If you have not installed it yet, then install AnyDesk now.", "remote-access"),
 ])
 def test_excusing_words_do_not_excuse_a_scam(text, rule):
-    assert rule in ids(text)
+    # a heavier rule of the same group may report it instead (gift cards: boss-gift-cards)
+    siblings = {"unusual-payment": {"unusual-payment", "boss-gift-cards"}}.get(rule, {rule})
+    assert siblings & ids(text), ids(text)
 
 
 @pytest.mark.parametrize("text,rule", [
