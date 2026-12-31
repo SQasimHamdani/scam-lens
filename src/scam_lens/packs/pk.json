@@ -8,7 +8,8 @@
       "weight": 2,
       "explanation": "Scammers send texts claiming you are eligible for a government payment and ask you to click a link, send an ID number or pay a fee. Check eligibility only through the official channels you already know.",
       "patterns": [
-        "\\b(?:bisp|benazir income support|ehsaas|kafaalat)\\b[^.!?\\n]{0,80}\\b(?:click|link|claim|register|verify|send|cnic)\\b"
+        "\\b(?:bisp|benazir income support|ehsaas|kafaalat)\\b[^.!?\\n]{0,80}\\b(?:click|link|claim|register|verify|send|cnic)\\b",
+        "\\b(?:bisp|benazir income support|ehsaas|kafaa?lat|kifalat)\\b[^\\n]{0,120}\\b(?:eligible|qualif(?:y|ied)|selected|approved)\\b[^\\n]{0,80}\\b(?:send|share|submit|reply|enter|click|pay|claim)\\b"
       ]
     },
     {
@@ -116,6 +117,16 @@
       "patterns": [
         "\\b(?:fia|nccia|cyber ?crime|nadra|fbr|police|pta)\\b[^\\n]{0,120}?\\b(?:case|fir|complaint|notice)\\b[^.!?\\n]{0,50}?\\b(?:against|on|under) your (?:cnic|nic|number|sim|name)\\b",
         "\\b(?:case|fir)\\b[^.!?\\n]{0,30}\\b(?:registered|filed|lodged)\\b[^.!?\\n]{0,20}\\bagainst your (?:cnic|nic|sim)\\b"
+      ]
+    },
+    {
+      "id": "pk-fake-challan",
+      "title": "Pay a 'pending challan' at a link within hours",
+      "weight": 2,
+      "skip_if_warning": true,
+      "explanation": "Texts about a pending traffic e-challan that push you to pay at a link within hours, or lose your licence, are phishing. Check challans only on the official app or website you already know.",
+      "patterns": [
+        "\\b(?:e-?challan|traffic (?:fine|challan)|challan)\\b[^\\n]{0,140}(?:\\b(?:(?:at|via|on|using|click|open|visit|follow) (?:the |this )?link|click here)\\b|https?://|www\\.)[^\\n]{0,100}\\b(?:within \\d+ (?:hours?|days?)|to avoid|or (?:your )?(?:license|licence|vehicle|car|fine))\\b"
       ]
     }
   ],

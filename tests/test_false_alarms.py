@@ -32,7 +32,7 @@ def test_everyday_messages_and_warnings_stay_quiet(text):
 ])
 def test_urgency_still_counts_next_to_a_real_signal_and_warning_words_do_not_excuse_a_prize(text, rule):
     report = analyze(text, PACKS)
-    siblings = {"prize": {"prize", "pk-prize-draw"}}.get(rule, {rule})
+    siblings = {"prize": {"prize", "pk-prize-draw", "prize-fee"}}.get(rule, {rule})
     assert siblings & {f.rule_id for f in report.findings}, ids(text)
     assert report.verdict != NO_KNOWN_RED_FLAGS
 
